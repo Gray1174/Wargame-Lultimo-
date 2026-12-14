@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-style="style1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L’ultimo — Global Competition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Courier New', Courier, monospace !important;
+            border-radius: 0px !important;
+        }
+        :root {
+            --bg-main: #0b100d;
+            --bg-panel: rgba(15, 23, 19, 0.96);
+            --bg-sub: #090e0b;
+            --bg-tile: #0f1713;
+            --bg-tile-hover: #17241d;
+            --border-main: #23332a;
+            --border-sub: #1d2b23;
+            --text-primary: #dce8e0;
+            --text-secondary: #9eb3a6;
+            --text-muted: #7c9486;
+            --accent-green: #4ade80;
+            --accent-bg: #16291e;
+            --accent-border: #2f523e;
+        }
+        html.light-mode {
+            --bg-main: #eef3f0;
+            --bg-panel: rgba(255, 255, 255, 0.96);
+            --bg-sub: #e3ebe6;
+            --bg-tile: #f6faf7;
+            --bg-tile-hover: #e2ede6;
+            --border-main: #b7c9be;
+            --border-sub: #cad8cf;
+            --text-primary: #13241a;
+            --text-secondary: #2d4738;
+            --text-muted: #4f6e5c;
+            --accent-green: #15803d;
+            --accent-bg: #dcfce7;
+            --accent-border: #4ade80;
+        }
+        /* Three player-selectable visual styles. Colour mode remains independent. */
+        html[data-style="style1"] {
+            --bg-main: #0b1424; --bg-panel: rgba(17, 29, 48, 0.97); --bg-sub: #101d31;
+            --bg-tile: #14243a; --bg-tile-hover: #1c3452; --border-main: #2b4262;
+            --border-sub: #233752; --text-primary: #e5edf8; --text-secondary: #b5c5dc;
+            --text-muted: #8499b8; --accent-green: #70b7ff; --accent-bg: #173454;
+            --accent-border: #386b9d;
+        }
+        html.light-mode[data-style="style1"] {
+            --bg-main: #edf3fa; --bg-panel: rgba(255,255,255,.97); --bg-sub: #e1eaf5;
+            --bg-tile: #f7faff; --bg-tile-hover: #e0ebf8; --border-main: #b9cbe0;
+            --border-sub: #cbd9e9; --text-primary: #14263d; --text-secondary: #344d6c;
+            --text-muted: #607995; --accent-green: #1769aa; --accent-bg: #dcecff;
+            --accent-border: #8db9e5;
+        }
+        html[data-style="style2"] {
+            --bg-main: #11140f; --bg-panel: rgba(27, 31, 23, .97); --bg-sub: #191e16;
+            --bg-tile: #20271c; --bg-tile-hover: #2c3825; --border-main: #46513a;
+            --border-sub: #35412d; --text-primary: #e9eadc; --text-secondary: #c0c5aa;
+            --text-muted: #929b7d; --accent-green: #a8b879; --accent-bg: #303b27;
+            --accent-border: #68794a;
+        }
+        html.light-mode[data-style="style2"] {
+            --bg-main: #f0f0e7; --bg-panel: rgba(255,255,248,.97); --bg-sub: #e5e6d8;
+            --bg-tile: #f8f8ef; --bg-tile-hover: #e8eadb; --border-main: #c5c9b2;
+            --border-sub: #d4d7c5; --text-primary: #292f21; --text-secondary: #4c563b;
+            --text-muted: #727d5c; --accent-green: #63783c; --accent-bg: #e1e8cf;
+            --accent-border: #aab985;
+        }
+        html[data-style="style3"] {
+            --bg-main: #151515; --bg-panel: rgba(31, 31, 31, .97); --bg-sub: #242424;
+            --bg-tile: #292929; --bg-tile-hover: #38312b; --border-main: #48413a;
+            --border-sub: #39332e; --text-primary: #f0e9e2; --text-secondary: #c9bdb1;
+            --text-muted: #998b7e; --accent-green: #e6a05d; --accent-bg: #3c2b1e;
+            --accent-border: #8b5b34;
+        }
+        html.light-mode[data-style="style3"] {
+            --bg-main: #f3eee8; --bg-panel: rgba(255,255,255,.97); --bg-sub: #e9e0d7;
+            --bg-tile: #fbf8f4; --bg-tile-hover: #f0e4d8; --border-main: #d2c2b2;
+            --border-sub: #dfd2c5; --text-primary: #30271f; --text-secondary: #594638;
+            --text-muted: #806b59; --accent-green: #a85d25; --accent-bg: #f5e3d2;
+            --accent-border: #d6a77e;
+        }
+        html[data-style="style1"] *, html[data-style="style2"] *, html[data-style="style3"] * {
+            font-family: var(--interface-font) !important;
+        }
+        html[data-style="style1"] { --interface-font: Inter, ui-sans-serif, system-ui, sans-serif; }
+        html[data-style="style2"] { --interface-font: 'Trebuchet MS', Arial, sans-serif; }
+        html[data-style="style3"] { --interface-font: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; }
+        html[data-style="style1"] * { border-radius: 6px !important; }
+        html[data-style="style2"] * { border-radius: 2px !important; }
+        html[data-style="style3"] * { border-radius: 4px !important; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .theme-panel {
+            background-color: var(--bg-panel);
+            border-color: var(--border-main);
+        }
+        .theme-sub {
+            background-color: var(--bg-sub);
+            border-color: var(--border-sub);
+        }
+        .theme-text-primary {
+            color: var(--text-primary);
+        }
+        .theme-text-secondary {
+            color: var(--text-secondary);
+        }
+        .theme-text-muted {
+            color: var(--text-muted);
+        }
+        .theme-accent-text {
+            color: var(--accent-green);
+        }
+        .theme-accent-box {
+            background-color: var(--accent-bg);
+            border-color: var(--accent-border);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 24, 19, 0.25);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(58, 84, 69, 0.7);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(74, 222, 128, 0.6);
+        }
+        .grid-board {
+            display: grid;
+            gap: 4px;
+        }
+        .tile-pulse {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35); }
+            50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- Top Navigation Bar -->
+    <header class="border-b theme-panel backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between
+gap-3">
+            <div class="flex items-center gap-3">
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-wider theme-text-primary flex
+items-center gap-2">
+                        L’ULTIMO
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-none theme-accent-box
+theme-accent-text border">GLOBAL ARENA</span>
+                    </h1>
+                    <p class="text-[11px] theme-text-muted">Official Competition • AP Drops at 1100 & 2200 (GMT+8)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Live GMT+8 Clock -->
+                <div class="px-2.5 py-1 rounded-lg theme-sub border text-xs font-bold theme-text-muted flex items-center gap-1.5">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 theme-accent-text"></i>
+                    <span id="gmt8ClockText">--:--:-- GMT+8</span>
+                </div>
+                <!-- Player-selectable interface style -->
+                <label for="visualStyleSelect" class="sr-only">Interface Style</label>
+                <select id="visualStyleSelect" onchange="changeVisualStyle(this.value)"
+                    title="Choose interface style"
+                    class="px-3 py-1.5 rounded-none border text-xs font-bold theme-sub theme-text-primary">
+                    <option value="style1">Style 1</option>
+                    <option value="style2">Style 2</option>
+                    <option value="style3">Style 3</option>
+                </select>
+
+                <!-- Light / Dark Mode Toggle -->
+                <button id="themeToggleBtn" onclick="toggleColorTheme()" title="Toggle Light / Dark
+Mode"
+                    style="background-color: #eef3f0; color: #13241a; border-color: #b7c9be;"
+                    class="px-3 py-1.5 rounded-none border text-xs font-bold transition flex items-center gap-1.5 hover:opacity-90">
+                    <i id="themeToggleIcon" data-lucide="sun" class="w-3.5 h-3.5" style="color:
+#15803d;"></i>
+                    <span id="themeToggleLabel">Light Mode</span>
+                </button>
+                <span id="liveMatchBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5
+py-1 rounded-full theme-accent-box border theme-accent-text text-xs font-bold">
+                    <span id="liveMatchDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="liveMatchBadgeText">GLOBAL MAP LIVE</span>
+                </span>
+                <button id="openLogsBtn" onclick="openModal('battleLogModal')" class="hidden px-3
+py-1.5 rounded-lg theme-sub hover:opacity-80 border text-xs font-bold theme-text-secondary
+transition flex items-center gap-1.5">
+                    <i data-lucide="scroll-text" class="w-3.5 h-3.5 theme-accent-text"></i>
+                    <span>Logs</span>
+                </button>
+                <button id="openAdminBtn" onclick="openAdminGate()" class="hidden px-3 py-1.5
+rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-700/60 text-xs font-bold text-red-300 transition flex items-center gap-1.5">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                    <span>Admin</span>
+                </button>
+                <button onclick="openModal('rulesModal')" class="px-3 py-1.5 rounded-lg theme-sub
+hover:opacity-80 border text-xs font-bold theme-text-secondary transition flex items-center
+gap-1.5">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 theme-accent-text"></i>
+                    <span>Rules</span>
+                </button>
+                <button id="leaveArenaBtn" onclick="leaveArena()" class="hidden px-3 py-1.5
+rounded-lg theme-sub hover:opacity-80 border text-xs font-bold theme-text-secondary transition
+flex items-center gap-1.5">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Exit Screen</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <!-- VIEW 1: Direct Nation Deployment Screen -->
+        <div id="lobbyView" class="max-w-xl mx-auto mt-4 sm:mt-8">
+            <div class="theme-panel border rounded-none p-6 sm:p-8 shadow-2xl">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold theme-text-primary">Deploy Your Nation</
+h2>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-text-muted
+mb-1.5">Nation Name (Re-enter to Resume)</label>
+                        <input type="text" id="nationNameInput" maxlength="22" placeholder="e.g., Iron
+Republic"
+                            oninput="if(this.value.trim().toUpperCase()==='SERIAL DESIGNATION N')
+{ this.value=''; openAdminGate(); }"
+                            class="w-full px-4 py-3 rounded-xl theme-sub border theme-text-primary
+placeholder-emerald-700/50 focus:outline-none focus:border-emerald-400 transition">
+                    </div>
+                    <!-- Custom Nation Flag PNG Uploader -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider theme-text-muted
+mb-1.5">Custom Nation Flag (PNG Image)</label>
+                        <div class="flex items-center gap-3 p-3 rounded-xl theme-sub border">
+                            <div id="flagPreviewBox" class="w-12 h-12 rounded-lg border border-emerald-600/40 bg-black/20 flex items-center justify-center overflow-hidden shrink-0">
+                                <i data-lucide="image" class="w-5 h-5 theme-text-muted"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1.5">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg theme-accent-box border text-xs font-bold theme-accent-text cursor-pointer hover:opacity-90
+transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Upload PNG Flag</span>
+                                    <input type="file" id="flagPngInput" accept="image/png,image/*"
+class="hidden" onchange="handleFlagUpload(event)">
+                                </label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="flagFileNameText" class="text-[11px] theme-text-muted
+truncate">Optional • Auto-resized to 64x64 PNG</span>
+                                    <button id="clearFlagBtn" type="button" onclick="clearUploadedFlag()"
+class="hidden text-[11px] text-red-400 hover:underline shrink-0">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="joinMatchBtn" onclick="joinGlobalArena(false)"
+                        class="w-full py-3.5 px-6 rounded-xl bg-emerald-800 hover:bg-emerald-700
+border border-emerald-400/60 text-white font-bold text-sm shadow-lg transition flex items-center
+justify-center gap-2 cursor-pointer">
+                        <i data-lucide="play" class="w-4 h-4 text-emerald-300"></i>
+                        <span>Enter Global Battlefield</span>
+                    </button>
+                    <button id="spectateBtn" onclick="joinGlobalArena(true)"
+                        class="w-full py-2.5 px-4 rounded-xl theme-sub hover:opacity-80 border theme-text-muted hover:theme-text-primary font-bold text-xs transition flex items-center justify-center
+gap-2 cursor-pointer">
+                        <i data-lucide="eye" class="w-4 h-4 theme-accent-text"></i>
+                        <span>View Live Map (Spectate Only)</span>
+                    </button>
+                    <p id="authStatusText" class="hidden"></p>
+                </div>
+            </div>
+        </div>
+        <!-- VIEW 2: Active Competition Arena -->
+        <div id="gameView" class="hidden space-y-5">
+            <!-- Game Paused Banner -->
+            <div id="gamePausedBanner" class="hidden p-4 border border-amber-500/70 bg-amber-950/85 text-amber-100 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-amber-900/80 border border-amber-500/50 text-amber-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="pause-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-amber-300">GAME PAUSED BY
+COMMAND</h3>
+                        <p class="text-xs opacity-90">All tactical maneuvers, firing, AP transfers,
+upgrades, and Jury actions are frozen until the match resumes. No AP will be deducted.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Elimination / Victory Banner -->
+            <div id="globalBanner" class="hidden rounded-2xl p-4 border flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="globalBannerIcon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+                    <div>
+                        <h3 id="globalBannerTitle" class="font-bold text-sm sm:text-base"></h3>
+                        <p id="globalBannerSubtitle" class="text-xs opacity-90"></p>
+                    </div>
+                </div>
+                <button onclick="dismissBanner()" class="text-xs px-3 py-1.5 rounded-lg bg-black/30
+hover:bg-black/50 transition text-white">Dismiss</button>
+            </div>
+            <!-- Main 12-Column Tactical Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- LEFT / CENTER: Tactical Battlefield Grid (7 cols) -->
+                <div class="lg:col-span-7 theme-panel border rounded-2xl p-4 sm:p-5 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h2 class="text-sm sm:text-base font-bold theme-text-primary">
+                                GLOBAL BATTLEFIELD GRID (A1–J10)
+                            </h2>
+                            <p class="text-[11px] theme-text-muted">Player HP & AP are hidden. Only Player location, & Public Alliances are visible.</p>
+                        </div>
+                        <!-- Legend -->
+                        <div class="flex items-center gap-3 text-[11px] theme-text-muted">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm
+bg-emerald-500/30 border border-emerald-400"></span> Move</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm
+bg-red-500/25 border border-red-400"></span> In Range</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm
+bg-sky-500/25 border border-sky-400"></span> Public Ally</span>
+                        </div>
+                    </div>
+                    <!-- Responsive Grid Container -->
+                    <div class="w-full overflow-x-auto pb-1">
+                        <div id="tacticalGrid" class="grid-board mx-auto max-w-[540px] aspect-square
+theme-sub p-2 rounded-xl border"></div>
+                    </div>
+                    <!-- Selected Tile Inspector & Contextual Actions -->
+                    <div id="tileInspector" class="mt-4 p-3.5 rounded-xl theme-sub border flex flex-col
+sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs theme-text-muted">
+                            <span class="font-bold theme-text-primary">Select any grid space or player on the grid</span> to move, fire, or transfer AP.
+                        </div>
+                    </div>
+                </div>
+                <!-- RIGHT COLUMN: Nation Command, AP Drop, Alliances & Jury (5 cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- My Nation Status Card -->
+                    <div class="theme-panel border rounded-2xl p-4 sm:p-5 shadow-xl">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-sub);">
+                            <div class="flex items-center gap-2.5">
+                                <div id="myFlagContainer" class="w-10 h-10 rounded-lg border border-emerald-500/40 theme-sub flex items-center justify-center overflow-hidden shrink-0"></div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 id="myName" class="font-bold theme-text-primary text-sm
+sm:text-base">Nation</h3>
+                                        <span id="myStatusBadge" class="text-[10px] font-bold px-2 py-0.5
+rounded-full theme-accent-box theme-accent-text border">ACTIVE</span>
+                                    </div>
+                                    <p id="myCoordsText" class="text-xs theme-text-muted">Sector [Player Sector]</p>
+                                </div>
+                            </div>
+                            <!-- Scheduled AP Drop Claim (1100 & 2200 GMT+8) -->
+                            <div class="text-right">
+                                <button id="claimApBtn" onclick="claimScheduledAP()"
+                                    class="px-3 py-1.5 rounded-xl theme-accent-box hover:opacity-90 border
+theme-accent-text font-bold text-xs transition flex items-center gap-1.5 ml-auto">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                    <span id="claimApLabel">Claim +1 AP</span>
+                                </button>
+                                <span id="apWindowHint" class="block text-[10px] theme-text-muted
+mt-1">1100 & 2200 GMT+8</span>
+                            </div>
+                        </div>
+                        <!-- Private Stats (Only visible to you) -->
+                        <div id="aliveStatsSection" class="mt-4 space-y-4">
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <div class="p-3 rounded-xl theme-sub border text-center">
+                                    <span class="block text-[10px] uppercase tracking-wider theme-text-muted">Health</span>
+                                    <div id="myHeartsDisplay" class="mt-1 flex items-center justify-center
+gap-1 text-base">❤️❤️❤️</div>
+                                </div>
+                                <div class="p-3 rounded-xl theme-sub border text-center">
+                                    <span class="block text-[10px] uppercase tracking-wider theme-text-muted">Action Pts</span>
+                                    <span id="myApDisplay" class="block mt-0.5 text-xl font-bold text-amber-500">1</span>
+                                </div>
+                                <div class="p-3 rounded-xl theme-sub border text-center">
+                                    <span class="block text-[10px] uppercase tracking-wider theme-text-muted">Range</span>
+                                    <span id="myRangeDisplay" class="block mt-0.5 text-xl font-bold theme-accent-text">2</span>
+                                </div>
+                            </div>
+                            <!-- Self Upgrade & Repair Actions -->
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button id="upgradeRangeBtn" onclick="openRangeUpgradePreview()"
+                                    class="p-2.5 rounded-xl theme-sub hover:opacity-90 border text-left
+transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <div class="flex items-center justify-between text-xs font-bold theme-accent-text">
+                                        <span class="flex items-center gap-1.5"><i data-lucide="maximize-2"
+class="w-3.5 h-3.5"></i> +1 Range</span>
+                                        <span id="upgradeRangeCostBadge" class="px-1.5 py-0.5 rounded
+bg-black/20 text-[10px]">2 AP</span>
+                                    </div>
+                                    <p id="upgradeRangeDesc" class="text-[10px] theme-text-muted
+mt-1">Preview & expand radius</p>
+                                </button>
+                                <button id="repairHullBtn" onclick="upgradeStat('repair')"
+                                    class="p-2.5 rounded-xl theme-sub hover:opacity-90 border text-left
+transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <div class="flex items-center justify-between text-xs font-bold theme-accent-text">
+                                        <span class="flex items-center gap-1.5"><i data-lucide="heart-pulse"
+class="w-3.5 h-3.5"></i> +1 Heart</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-black/20 text-[10px]">2 AP</
+span>
+                                    </div>
+                                    <p class="text-[10px] theme-text-muted mt-1">Restore 1 health (Max 3)</
+p>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Spectator Banner (Shown if viewing without deploying) -->
+                        <div id="spectatorNoticeSection" class="hidden mt-4 p-3.5 rounded-xl theme-sub
+border space-y-2.5">
+                            <div class="flex items-center gap-2 theme-accent-text font-bold text-xs">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                                <span>SPECTATOR MODE ACTIVE</span>
+                            </div>
+                            <p class="text-xs theme-text-muted leading-relaxed">
+                                You are observing the live battlefield. Want to join or resume your player? Click <span class="theme-text-primary font-bold">Exit Screen</span> at the top to deploy.
+                            </p>
+                        </div>
+                        <!-- THE JURY PANEL (Shown when Nation is Eliminated) -->
+                        <div id="juryPanelSection" class="hidden mt-4 p-3.5 rounded-xl bg-red-950/40
+border border-red-800/50 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-red-400 font-bold text-xs">
+                                    <i data-lucide="scale" class="w-4 h-4"></i>
+                                    <span>ELIMINATED — THE JURY CHAMBER</span>
+                                </div>
+                                <span id="juryDeadCountBadge" class="text-[10px] px-2 py-0.5 rounded
+bg-red-950 text-red-300 font-bold">0/3 Dead</span>
+                            </div>
+                            <p class="text-xs theme-text-secondary leading-relaxed">
+                                When at least <strong class="theme-text-primary">3 players are dead</strong>, they can vote on which <strong class="theme-text-primary">ONE alive player</strong> they would like to give an extra AP point to. Every 3 votes for the same player will be awarded 1 AP (E.g. 6 votes for same person = 2 AP).
+                            </p>
+                            <div id="juryVotingControls" class="space-y-2"></div>
+                        </div>
+                    </div>
+                    <!-- ALLIANCES HUB (Public Pacts Tab & Private/Secret Alliances Tab) -->
+                    <div class="theme-panel border rounded-2xl p-4 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider theme-text-muted flex
+items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 theme-accent-text"></i>
+                                Diplomatic Alliances
+                            </h3>
+                            <button id="newAllianceBtn" onclick="openModal('createAllianceModal')"
+                                class="px-2.5 py-1 rounded-lg theme-accent-box hover:opacity-90 border
+text-[11px] font-bold theme-accent-text transition">
+                                + Form Pact
+                            </button>
+                        </div>
+                        <!-- Two Tabs: Public Alliances vs Private Alliances -->
+                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl theme-sub border mb-3">
+                            <button id="tabPublicAlliances" onclick="switchAllianceTab('public')"
+                                class="py-1.5 px-2 rounded-lg text-xs font-bold theme-accent-box theme-accent-text border transition">
+                                Public Pacts
+                            </button>
+                            <button id="tabPrivateAlliances" onclick="switchAllianceTab('private')"
+                                class="py-1.5 px-2 rounded-lg text-xs font-bold theme-text-muted
+hover:theme-text-primary transition">
+                                Secret Pacts
+                            </button>
+                        </div>
+                        <div id="alliancesListContainer" class="space-y-2 max-h-48 overflow-y-auto
+custom-scroll pr-1"></div>
+                    </div>
+                    <!-- Nations Status Roster (Public Info Only) -->
+                    <div class="theme-panel border rounded-2xl p-4 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider theme-text-muted flex
+items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5 theme-accent-text"></i>
+                                Nations on Map
+                            </h3>
+                            <span id="aliveCountBadge" class="text-[11px] px-2 py-0.5 rounded-full
+theme-accent-box theme-accent-text border font-bold">0 Alive</span>
+                        </div>
+                        <div id="rosterList" class="space-y-2 max-h-48 overflow-y-auto custom-scroll
+pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Battlefield Log Modal (Censored for Players, Uncensored for Admin) -->
+    <div id="battleLogModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex
+items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[85vh]
+flex flex-col">
+            <div class="flex items-center justify-between mb-3 pb-3 border-b" style="border-color:
+var(--border-sub);">
+                <div>
+                    <h2 class="text-lg font-bold theme-text-primary flex items-center gap-2">
+                        <i data-lucide="scroll-text" class="w-5 h-5 theme-accent-text"></i>
+                        BATTLEFIELD INTELLIGENCE LOG
+                    </h2>
+                    <p id="logModeSubtitle" class="text-[11px] theme-text-muted mt-0.5">Public moves
+& combat shown. Secret upgrades, AP transfers & private pacts are redacted.</p>
+                </div>
+                <button onclick="closeModal('battleLogModal')" class="p-1.5 rounded-lg theme-sub
+hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="battleLogList" class="space-y-2 overflow-y-auto custom-scroll pr-1 flex-1 text-xs"></div>
+        </div>
+    </div>
+    <!-- Admin Password Gate Modal -->
+    <div id="adminAuthModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex
+items-center justify-center p-4">
+        <div class="theme-panel border border-red-700/60 rounded-2xl max-w-sm w-full p-6
+shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-red-900/40">
+                <h2 class="text-base font-bold text-red-400 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    ADMIN OVERRIDE ACCESS
+                </h2>
+                <button onclick="closeModal('adminAuthModal')" class="p-1.5 rounded-lg theme-sub
+hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs theme-text-secondary mb-3">Enter command authorization password
+to unlock full telemetry, bot spawner, AP grants, hidden alliances, uncensored logs, and kick
+controls.</p>
+            <input type="password" id="adminPasswordInput" placeholder="Enter password..."
+onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-3.5 py-2.5
+rounded-xl theme-sub border border-red-900/50 theme-text-primary focus:outline-none
+focus:border-red-400 mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('adminAuthModal')" class="px-4 py-2 rounded-xl theme-sub hover:opacity-80 text-xs font-bold theme-text-secondary">Cancel</button>
+                <button onclick="verifyAdminPassword()" class="px-4 py-2 rounded-xl bg-red-800
+hover:bg-red-700 border border-red-500 text-xs font-bold text-white">Unlock Admin</button>
+            </div>
+        </div>
+    </div>
+    <!-- Admin Control Panel Modal -->
+    <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm
+flex items-center justify-center p-4">
+        <div class="theme-panel border border-red-700/60 rounded-2xl max-w-4xl w-full p-6
+shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-red-900/40">
+                <div>
+                    <h2 class="text-lg font-bold text-red-400 flex items-center gap-2">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        SUPREME ADMIN COMMAND OVERRIDE
+                    </h2>
+                    <p class="text-[11px] theme-text-muted">Spawn placeholder test bots, grant AP,
+inspect all AP/HP/Range, hidden alliances, uncensored logs, and kick nations.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="adminTogglePauseBtn" onclick="toggleGamePause()" class="px-3
+py-1.5 rounded-lg bg-amber-800 hover:bg-amber-700 border border-amber-500 text-xs font-bold text-white flex items-center gap-1.5">
+                        <i id="adminTogglePauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                        <span id="adminTogglePauseLabel">Pause Game</span>
+                    </button>
+                    <button id="adminToggleJoinLockBtn" onclick="toggleJoinLock()"
+                        class="px-3 py-1.5 rounded-lg bg-red-900 hover:bg-red-800 border border-red-500 text-xs font-bold text-white flex items-center gap-1.5">
+                        <i id="adminToggleJoinLockIcon" data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span id="adminToggleJoinLockLabel">Lock New Players</span>
+                    </button>
+                    <button onclick="spawnPlaceholderBot()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-500 text-xs font-bold text-white flex
+items-center gap-1.5">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                        <span>+ Spawn Test Bot</span>
+                    </button>
+                    <button onclick="lockAdminMode()" class="px-3 py-1.5 rounded-lg bg-red-950
+hover:bg-red-900 border border-red-700 text-xs font-bold text-red-300">Lock Admin</button>
+                    <button onclick="closeModal('adminPanelModal')" class="p-1.5 rounded-lg theme-sub hover:opacity-80 theme-text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 overflow-y-auto custom-scroll pr-1
+flex-1">
+                <!-- All Nations Telemetry, Give AP & Kick Controls -->
+                <div class="theme-sub border rounded-xl p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 flex items-center justify-between">
+                        <span>All Nations (Grant AP & Kick)</span>
+                        <span id="adminTotalNations" class="text-[11px] theme-text-muted">0 Total</
+span>
+                    </h3>
+                    <div id="adminNationsList" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+                <!-- All Alliances (Including Hidden Secret Pacts) -->
+                <div class="theme-sub border rounded-xl p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 flex
+items-center justify-between">
+                        <span>All Alliances (Public & Hidden)</span>
+                        <span id="adminTotalAlliances" class="text-[11px] theme-text-muted">0 Pacts</
+span>
+                    </h3>
+                    <div id="adminAlliancesList" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+<!-- Uncensored Intelligence Log Preview -->
+                <div class="lg:col-span-2 theme-sub border rounded-xl p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider theme-accent-text
+mb-3">Uncensored Action Log (All Moves, AP Transfers, Upgrades & Alliances)</h3>
+                    <div id="adminUncensoredLogList" class="space-y-1.5 max-h-60 overflow-y-auto
+custom-scroll pr-1 text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Rules Modal -->
+    <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex
+items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh]
+overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color:
+var(--border-sub);">
+                <h2 class="text-lg font-bold theme-text-primary flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 theme-accent-text"></i>
+                    Official Game Rules
+                </h2>
+                <button onclick="closeModal('rulesModal')" class="p-1.5 rounded-lg theme-sub
+hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm theme-text-secondary leading-relaxed">
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">1. Setup</h4>
+                    <p>Players start at random positions on a grid with <strong>3 health (or hearts)</strong> and an initial shooting range of <strong>2 spaces</strong>. Eliminating a player's health knocks them out, and the last nation standing wins or when world peace is achieved (with remaining nations aka one alliance left).</p>
+                </div>
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">2. Action Points (AP)</h4>
+                    <p>Players earn AP over time—such as 1 AP per turn or daily intervals—and can sometimes save points between turns. <strong>Players will receive AP at 1100 (GMT +8) and 2200 running from 24/7.</strong></p>
+                </div>
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">3. Actions</h4>
+                    <p>Spending AP lets you:</p>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1">
+                        <li>Move to an adjacent space. One Point per Move. (NOT DIAGONAL)</li>
+                        <li>Shoot a nation within range to deal 1 damage. One damage per Point</li>
+                        <li>Transfer AP with a nearby nation within range.</li>
+                        <li>Upgrade range or restore health. Both 2 AP</li>
+                    </ol>
+                </div>
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">4. Alliances</h4>
+                    <p>These are player formed and is just a pact within the players themselves to not harm each other (This means betrayal is completely allowed). Transfer of AP can be done without an alliance too. Players can decide to disclose their alliance existence or not depending on their preference.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">5. Information & Elimination</h4>
+                    <p>Players will not be able to know each other's health or number of AP unless discussed with each other personally. Only the location is revealed. Upon a player's death, it will be announced but the killer will remain unknown.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold theme-text-primary mb-1">6. After Death: THE JURY</h4>
+                    <p>When you die, you can join the jury which can still influence the game. The dead players can vote on which ONE alive nation they would like to give an extra AP point to. Every 3 votes for the same nation will be awarded 1 AP (E.g. 6 votes for same person = 2 AP). This only works when there are minimally 3 players dead. Communication with the alive players is still allowed.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Form Alliance Modal -->
+    <div id="createAllianceModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm
+flex items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color:
+var(--border-sub);">
+                <h2 class="text-base font-bold theme-text-primary flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 theme-accent-text"></i>
+                    Form Diplomatic Pact
+                </h2>
+                <button onclick="closeModal('createAllianceModal')" class="p-1.5 rounded-lg theme-sub hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider theme-text-muted
+mb-1">Alliance Name</label>
+                    <input type="text" id="allianceNameInput" maxlength="24" placeholder="e.g.,
+Northern Accord"
+                        class="w-full px-3.5 py-2.5 rounded-xl theme-sub border text-sm theme-text-primary focus:outline-none focus:border-emerald-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider theme-text-muted
+mb-1">Visibility</label>
+                    <select id="allianceVisibilitySelect" class="w-full px-3.5 py-2.5 rounded-xl theme-sub border text-sm theme-text-primary focus:outline-none focus:border-emerald-400">
+                        <option value="private">Secret Alliance</
+option>
+                        <option value="public">Public Alliance</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider theme-text-muted
+mb-1.5">Select Pact Members</label>
+                    <div id="allianceMemberCheckboxes" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll p-2 rounded-xl theme-sub border"></div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeModal('createAllianceModal')" class="px-4 py-2 rounded-xl
+theme-sub hover:opacity-80 text-xs font-bold theme-text-secondary">Cancel</button>
+                    <button onclick="submitCreateAlliance()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-500 text-xs font-bold text-white">Create Pact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Jury 2200 Award Modal -->
+    <div id="juryHostModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex
+items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color:
+var(--border-sub);">
+                <h2 class="text-base font-bold theme-text-primary flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+                    2200 (GMT+8) Jury Vote Tally
+                </h2>
+                <button onclick="closeModal('juryHostModal')" class="p-1.5 rounded-lg theme-sub
+hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="juryHostSummary" class="p-3 rounded-xl theme-sub border text-xs theme-text-secondary mb-4 space-y-1.5"></div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('juryHostModal')" class="px-4 py-2 rounded-xl theme-sub hover:opacity-80 text-xs font-bold theme-text-secondary">Close</button>
+                <button id="awardJuryWinnerBtn" onclick="awardJuryWinnerAP()" class="px-4 py-2
+rounded-xl theme-accent-box hover:opacity-90 border text-xs font-bold theme-accent-text
+disabled:opacity-40">Award +1 AP to Leader</button>
+            </div>
+        </div>
+    </div>
+    <!-- Range Upgrade Preview Modal -->
+    <div id="rangePreviewModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm
+flex items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3 pb-3 border-b" style="border-color:
+var(--border-sub);">
+                <div>
+                    <h2 id="rangePreviewTitle" class="text-base font-bold theme-text-primary flex
+items-center gap-2">
+                        <i data-lucide="maximize-2" class="w-4 h-4 theme-accent-text"></i>
+                        Range Upgrade Blueprint
+                    </h2>
+                    <p id="rangePreviewSubtitle" class="text-[11px] theme-text-muted mt-0.5">Preview
+your upgraded firing & transfer zone before confirming.</p>
+                </div>
+                <button onclick="closeModal('rangePreviewModal')" class="p-1.5 rounded-lg theme-sub hover:opacity-80 theme-text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="flex items-center justify-center gap-4 text-[11px] theme-text-muted mb-3">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500/40
+border border-emerald-400 inline-block"></span> Current Range</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-500/35
+border border-amber-400 inline-block"></span> New Tiles Unlocked</span>
+            </div>
+            <div id="rangePreviewGrid" class="mx-auto max-w-[330px] aspect-square theme-sub
+p-2 rounded-xl border grid gap-0.5 mb-4"></div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t" style="border-color:
+var(--border-sub);">
+                <div class="text-xs">
+                    <span class="theme-text-muted">Upgrade Cost:</span>
+                    <span id="rangePreviewCostText" class="font-bold text-amber-400 ml-1">2 AP</
+span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeModal('rangePreviewModal')" class="px-4 py-2 rounded-xl
+theme-sub hover:opacity-80 text-xs font-bold theme-text-secondary">Cancel</button>
+                    <button id="confirmRangeUpgradeBtn" onclick="confirmRangeUpgrade()"
+class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400
+text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed">
+                        Confirm Upgrade
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Firebase & Tactical Engine -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc,
+            collection, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'turn-nation-tactics-app';
+        const firebaseConfig = {
+            apiKey: "AIzaSyCdC3mH4ob6s6GqbMrkYM_CzdPlR5hMwCI",
+            authDomain: "wargame-l-ultimo.firebaseapp.com",
+            projectId: "wargame-l-ultimo",
+            storageBucket: "wargame-l-ultimo.firebasestorage.app",
+            messagingSenderId: "825636382637",
+            appId: "1:825636382637:web:00e21525e75c93c48d2324",
+            measurementId: "G-2CJCGFECYY"
+        };
+        // Single global one-off arena identifier & fixed 10x10 grid
+        const GLOBAL_ARENA_ID = 'GLOBAL_COMPETITION_2026';
+        const GLOBAL_GRID_SIZE = 10;
+        // Helper to format (x, y) into A1..J10 (Left side A-J = row y, Top 1-10 = col x)
+        function formatCoord(x, y) {
+            const rowLetter = String.fromCharCode(65 + y);
+            return `${rowLetter}${x + 1}`;
+        }
+        // Exact Range Pattern Checker matching Official Range Document (Levels 1-5)
+        // Level 1: Diamond radius 2 (|dx| + |dy| <= 2)
+        // Level 2: Diamond radius 3 (|dx| + |dy| <= 3)
+        // Level 3: Diamond radius 4 (|dx| + |dy| <= 4)
+        // Level 4: Diamond radius 5 (|dx| + |dy| <= 5)
+        // Level 5 (Max): 9x9 box (max(|dx|, |dy|) <= 4) + 4 cardinal tips at distance 5
+        function isTileInRange(px, py, tx, ty, rangeLevel) {
+            const dx = Math.abs(px - tx);
+            const dy = Math.abs(py - ty);
+            if (dx === 0 && dy === 0) return false;
+            const lvl = Math.max(1, Math.min(5, Number(rangeLevel) || 1));
+            if (lvl === 1) return (dx + dy) <= 2;
+            if (lvl === 2) return (dx + dy) <= 3;
+            if (lvl === 3) return (dx + dy) <= 4;
+            if (lvl === 4) return (dx + dy) <= 5;
+            if (lvl === 5) {
+                const inCoreBox = Math.max(dx, dy) <= 4;
+                const isCardinalTip = (dx === 5 && dy === 0) || (dx === 0 && dy === 5);
+                return inCoreBox || isCardinalTip;
+            }
+            return (dx + dy) <= 2;
+        }
+        function getRangeUpgradeCost(currentLevel) {
+            const nextLevel = (Number(currentLevel) || 1) + 1;
+            return nextLevel === 5 ? 4 : 2;
+        }
+        let app = null, auth = null, db = null;
+        let currentUser = null;
+        let roomData = null;
+        let playersMap = {};
+        let alliancesList = [];
+        let logsList = [];
+        let gridSize = GLOBAL_GRID_SIZE;
+        let selectedCoord = null;
+        let activeAllianceTab = 'public';
+        let roomUnsubscribe = null;
+        let playersUnsubscribe = null;
+        let alliancesUnsubscribe = null;
+        let logsUnsubscribe = null;
+        let lastSeenEliminationId = null;
+        let isAdminUnlocked = false;
+        let uploadedFlagDataUrl = '';
+        let isLightMode = false;
+        // Light / Dark Mode Theme Toggle
+        window.toggleColorTheme = function() {
+            isLightMode = !isLightMode;
+            const htmlEl = document.documentElement;
+            const btnEl = document.getElementById('themeToggleBtn');
+            const iconEl = document.getElementById('themeToggleIcon');
+            const labelEl = document.getElementById('themeToggleLabel');
+            if (isLightMode) {
+                htmlEl.classList.add('light-mode');
+                try { localStorage.setItem('lultimo-colour-mode', 'light'); } catch (e) {}
+                // Show Dark Mode preview styling on button
+                btnEl.style.backgroundColor = '#0b100d';
+                btnEl.style.color = '#dce8e0';
+                btnEl.style.borderColor = '#23332a';
+                iconEl.style.color = '#4ade80';
+                iconEl.setAttribute('data-lucide', 'moon');
+                labelEl.textContent = 'Dark Mode';
+            } else {
+                htmlEl.classList.remove('light-mode');
+                try { localStorage.setItem('lultimo-colour-mode', 'dark'); } catch (e) {}
+                // Show Light Mode preview styling on button
+                btnEl.style.backgroundColor = '#eef3f0';
+                btnEl.style.color = '#13241a';
+                btnEl.style.borderColor = '#b7c9be';
+                iconEl.style.color = '#15803d';
+                iconEl.setAttribute('data-lucide', 'sun');
+                labelEl.textContent = 'Light Mode';
+            }
+            lucide.createIcons();
+            renderGrid();
+        };
+        // Save and apply the player's chosen interface style independently of colour mode.
+        window.changeVisualStyle = function(style) {
+            const allowedStyles = ['style1', 'style2', 'style3'];
+            const selectedStyle = allowedStyles.includes(style) ? style : 'style1';
+            document.documentElement.setAttribute('data-style', selectedStyle);
+            try { localStorage.setItem('lultimo-interface-style', selectedStyle); } catch (e) {}
+            const selector = document.getElementById('visualStyleSelect');
+            if (selector) selector.value = selectedStyle;
+            renderGrid();
+        };
+
+        // Restore saved appearance choices without changing the existing dark/light toggle.
+        try {
+            const savedStyle = localStorage.getItem('lultimo-interface-style');
+            if (savedStyle && ['style1', 'style2', 'style3'].includes(savedStyle)) {
+                document.documentElement.setAttribute('data-style', savedStyle);
+                const selector = document.getElementById('visualStyleSelect');
+                if (selector) selector.value = savedStyle;
+            }
+            const savedColourMode = localStorage.getItem('lultimo-colour-mode');
+            if (savedColourMode === 'light') {
+                isLightMode = true;
+                document.documentElement.classList.add('light-mode');
+                const btnEl = document.getElementById('themeToggleBtn');
+                const iconEl = document.getElementById('themeToggleIcon');
+                const labelEl = document.getElementById('themeToggleLabel');
+                if (btnEl) { btnEl.style.backgroundColor = '#0b100d'; btnEl.style.color = '#dce8e0'; btnEl.style.borderColor = '#23332a'; }
+                if (iconEl) { iconEl.style.color = '#4ade80'; iconEl.setAttribute('data-lucide', 'moon'); }
+                if (labelEl) labelEl.textContent = 'Dark Mode';
+                if (window.lucide) lucide.createIcons();
+            }
+        } catch (e) {}
+        // Custom PNG Flag Upload & Compression (64x64 PNG so Firestore stays lightweight)
+        window.handleFlagUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 64;
+                    canvas.height = 64;
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, 64, 64);
+                    ctx.drawImage(img, 0, 0, 64, 64);
+                    uploadedFlagDataUrl = canvas.toDataURL('image/png');
+                    document.getElementById('flagPreviewBox').innerHTML = `<img src="${uploadedFlagDataUrl}" alt="Flag" class="w-full h-full object-cover">`;
+                    document.getElementById('flagFileNameText').textContent = file.name;
+                    document.getElementById('clearFlagBtn').classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        window.clearUploadedFlag = function() {
+            uploadedFlagDataUrl = '';
+            document.getElementById('flagPngInput').value = '';
+            document.getElementById('flagPreviewBox').innerHTML = `<i data-lucide="image"
+class="w-5 h-5 theme-text-muted"></i>`;
+            document.getElementById('flagFileNameText').textContent = 'Optional • Auto-resized to 64x64 PNG';
+            document.getElementById('clearFlagBtn').classList.add('hidden');
+            lucide.createIcons();
+        };
+        // Render Nation Flag HTML (PNG image or crisp monogram badge)
+        function renderNationFlagHtml(player, sizeClass = 'w-6 h-6') {
+            if (player && player.flagUrl) {
+                return `<img src="${player.flagUrl}" alt="${escapeHtml(player.name)}" class="${sizeClass} rounded object-cover border border-emerald-500/40 inline-block shrink-0">`;
+            }
+            const initials = (player?.name || 'NT').trim().slice(0, 2).toUpperCase();
+            return `<span class="${sizeClass} rounded bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] inline-flex items-center justify-center shrink-0">${escapeHtml(initials)}</span>`;
+        }
+        // Global '\' Key Listener for Admin Panel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '\\') {
+                const activeTag = document.activeElement?.tagName;
+                if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT')
+return;
+                e.preventDefault();
+                openAdminGate();
+            }
+        });
+        window.openAdminGate = function() {
+            if (isAdminUnlocked) {
+                if (db && !playersUnsubscribe) {
+                    subscribeToArena();
+                }
+                renderAdminPanel();
+                openModal('adminPanelModal');
+            } else {
+                const inp = document.getElementById('adminPasswordInput');
+                inp.value = '';
+                openModal('adminAuthModal');
+                setTimeout(() => inp.focus(), 50);
+            }
+        };
+        window.verifyAdminPassword = function() {
+            const val = document.getElementById('adminPasswordInput').value;
+            if (val === '******') {
+                isAdminUnlocked = true;
+                closeModal('adminAuthModal');
+                document.getElementById('openAdminBtn').classList.remove('hidden');
+                if (db && !playersUnsubscribe) {
+                    subscribeToArena();
+                }
+                renderBattleLogs();
+                renderAdminPanel();
+                openModal('adminPanelModal');
+                showToast("Admin override unlocked. Uncensored telemetry active.", "success");
+            } else {
+                showToast("Invalid admin password.", "error");
+            }
+        };
+        window.lockAdminMode = function() {
+            isAdminUnlocked = false;
+            document.getElementById('openAdminBtn').classList.add('hidden');
+            closeModal('adminPanelModal');
+            renderBattleLogs();
+            showToast("Admin mode locked.", "info");
+        };
+        // Helper to record both public & hidden actions to the shared Battlefield Log
+        async function recordBattleLog(category, publicText, secretText) {
+            if (!db) return;
+            try {
+                const logsCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_logs_${GLOBAL_ARENA_ID}`);
+                await addDoc(logsCol, {
+                    category: category,
+                    publicText: publicText,
+                    secretText: secretText,
+                    createdAtMs: Date.now(),
+                    createdAt: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Failed to write battle log:", err);
+            }
+        }
+        // Start GMT+8 Live Clock & AP Drop Timer
+        function startGMT8Clock() {
+            function tick() {
+                const now = new Date();
+                const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+                const gmt8 = new Date(utcMs + (8 * 3600000));
+                const hh = String(gmt8.getHours()).padStart(2, '0');
+                const mm = String(gmt8.getMinutes()).padStart(2, '0');
+                const ss = String(gmt8.getSeconds()).padStart(2, '0');
+                const clockEl = document.getElementById('gmt8ClockText');
+                if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss} GMT+8`;
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+        // Compute current 11:00 or 22:00 (GMT+8) AP Drop Window ID
+        function getCurrentGMT8ApWindow() {
+            const now = new Date();
+            const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const gmt8 = new Date(utcMs + (8 * 3600000));
+            const hour = gmt8.getHours();
+            const formatDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            if (hour >= 22) {
+                return { slotId: `${formatDate(gmt8)}_2200`, label: '22:00' };
+            } else if (hour >= 11) {
+                return { slotId: `${formatDate(gmt8)}_1100`, label: '11:00' };
+            } else {
+                const yesterday = new Date(gmt8.getTime() - 86400000);
+                return { slotId: `${formatDate(yesterday)}_2200`, label: '22:00' };
+            }
+        }
+        // Initialize Firebase Auth & Check if Nation is already deployed in Global Arena
+        async function initApp() {
+            lucide.createIcons();
+            startGMT8Clock();
+            if (!firebaseConfig) {
+                document.getElementById('authStatusText').textContent = "Configuration missing.";
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                onAuthStateChanged(auth, async (user) => {
+                    currentUser = user;
+                    if (user) {
+                        
+                        try {
+                            const existingPlayerRef = doc(db, 'artifacts', appId, 'public', 'data',
+`tnt_players_${GLOBAL_ARENA_ID}`, user.uid);
+                            const existingSnap = await getDoc(existingPlayerRef);
+                            if (existingSnap.exists()) {
+                                const data = existingSnap.data();
+                                if (data.name) {
+                                    document.getElementById('nationNameInput').value = data.name;
+                                }
+                                lockDeviceToNation(data.name || 'Assigned Nation');
+                                enterBattlefieldUI();
+                                subscribeToArena();
+                            } else {
+                                
+                            }
+                        } catch (checkErr) {
+                            console.error("Auto-resume check failed:", checkErr);
+                            
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                document.getElementById('authStatusText').textContent = "Connection error. Please refresh.";
+            }
+        }
+        // Lock registration input on this device once a nation is bound to this UID
+        function lockDeviceToNation(nationName) {
+            const nameInput = document.getElementById('nationNameInput');
+            const joinBtn = document.getElementById('joinMatchBtn');
+            const statusText = document.getElementById('authStatusText');
+            if (nameInput) {
+                nameInput.value = nationName;
+            }
+            if (joinBtn) {
+                joinBtn.innerHTML = `<i data-lucide="shield" class="w-4 h-4 text-emerald-300"></
+i><span>Resume Nation (${escapeHtml(nationName)})</span>`;
+            }
+            if (statusText) {
+                statusText.textContent = `Device bound to "${nationName}" • Multiple nations per
+device disabled.`;
+            }
+            lucide.createIcons();
+        }
+        // Direct Join / Resume Global Battlefield (or Spectate)
+        window.joinGlobalArena = async function(spectateOnly = false) {
+            if (!currentUser || !db) {
+                showToast("Still connecting to tactical network...", "warning");
+                return;
+            }
+            const rawName = document.getElementById('nationNameInput').value.trim();
+            if (rawName.toUpperCase() === 'SERIAL DESIGNATION N') {
+                document.getElementById('nationNameInput').value = '';
+                openAdminGate();
+                return;
+            }
+            if (!spectateOnly && !rawName) {
+                showToast("Please enter your Nation Name.", "warning");
+                return;
+            }
+            const btn = spectateOnly ? document.getElementById('spectateBtn') :
+document.getElementById('joinMatchBtn');
+            btn.disabled = true;
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas',
+GLOBAL_ARENA_ID);
+                const roomSnap = await getDoc(roomRef);
+                if (!roomSnap.exists()) {
+                    await setDoc(roomRef, {
+                        arenaId: GLOBAL_ARENA_ID,
+                        gridSize: GLOBAL_GRID_SIZE,
+                        paused: false,
+                        joinLocked: false,
+                        createdAt: serverTimestamp(),
+                        latestElimination: null
+                    });
+                }
+                if (!spectateOnly) {
+                    const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`);
+                    const playerRef = doc(playersCol, currentUser.uid);
+                    const playerSnap = await getDoc(playerRef);
+                    // Enforce single-account per device: if this device UID already has a nation, resume it directly
+                    if (playerSnap.exists()) {
+                        const existingData = playerSnap.data();
+                        if (rawName && rawName.toLowerCase() !== existingData.name.toLowerCase())
+{
+                            showToast(`Device is bound to "${existingData.name}". Resuming your
+nation.`, "warning");
+                        }
+                        await updateDoc(playerRef, {
+                            flagUrl: uploadedFlagDataUrl || existingData.flagUrl || ''
+                        });
+                        lockDeviceToNation(existingData.name);
+                        showToast(`Auto-logged in to ${existingData.name}.`, "info");
+                    } else {
+                        // Re-read the shared setting before allowing a new registration.
+                        const latestArenaSnap = await getDoc(roomRef);
+                        const latestArenaData = latestArenaSnap.exists() ? latestArenaSnap.data() : {};
+                        if (latestArenaData.joinLocked === true) {
+                            showToast(
+                                'DEPLOYMENT DENIED: New player registration is currently locked.',
+                                'error'
+                            );
+                            btn.disabled = false;
+                            return;
+                        }
+                        const nationName = rawName.slice(0, 22);
+                        const allSnap = await getDocs(playersCol);
+                        let nameTaken = false;
+                        allSnap.forEach(d => {
+                            const pData = d.data();
+                            if (pData.name && pData.name.trim().toLowerCase() ===
+nationName.toLowerCase()) {
+                                nameTaken = true;
+                            }
+                        });
+                        if (nameTaken) {
+                            showToast(`"${nationName}" is already registered on another device.`,
+"error");
+                            btn.disabled = false;
+                            return;
+                        }
+                        // MANDATORY SPAWN SAFETY SYSTEM
+                        const existingPlayers = [];
+                        allSnap.forEach(d => {
+                            const player = d.data();
+                            if (player.alive) existingPlayers.push(player);
+                        });
+                        function isSafeSpawn(x, y) {
+                            for (const player of existingPlayers) {
+                                if (player.x === x && player.y === y) return false;
+                                if (isTileInRange(player.x, player.y, x, y, player.range || 1)) return false;
+                                if (isTileInRange(x, y, player.x, player.y, 1)) return false;
+                            }
+                            return true;
+                        }
+                        const safeTiles = [];
+                        for (let y = 0; y < GLOBAL_GRID_SIZE; y++) {
+                            for (let x = 0; x < GLOBAL_GRID_SIZE; x++) {
+                                if (isSafeSpawn(x, y)) safeTiles.push({ x, y });
+                            }
+                        }
+                        if (safeTiles.length === 0) {
+                            showToast('DEPLOYMENT DENIED: No safe spawn positions available.', 'error');
+                            btn.disabled = false;
+                            return;
+                        }
+                        const spawnIndex = Math.floor(Math.random() * safeTiles.length);
+                        const { x: rx, y: ry } = safeTiles[spawnIndex];
+                        const slotInfo = getCurrentGMT8ApWindow();
+                        await setDoc(playerRef, {
+                            uid: currentUser.uid,
+                            name: nationName,
+                            flagUrl: uploadedFlagDataUrl || '',
+                            x: rx,
+                            y: ry,
+                            hp: 3,
+                            maxHp: 3,
+                            ap: 1,
+                            range: 1,
+                            alive: true,
+juryVoteUid: null,
+                            lastClaimedSlot: slotInfo.slotId,
+                            joinedAt: serverTimestamp()
+                        });
+                        lockDeviceToNation(nationName);
+                        await recordBattleLog(
+                            'public',
+                            `${nationName} deployed onto sector ${formatCoord(rx, ry)}.`,
+                            `${nationName} deployed onto sector ${formatCoord(rx, ry)} with 3 HP, 1 AP,
+Range Level 1.`
+                        );
+                    }
+                }
+                enterBattlefieldUI();
+                subscribeToArena();
+            } catch (err) {
+                console.error("Error entering arena:", err);
+                showToast("Could not enter the battlefield. Try again.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        };
+        function enterBattlefieldUI() {
+            document.getElementById('lobbyView').classList.add('hidden');
+            document.getElementById('gameView').classList.remove('hidden');
+            document.getElementById('liveMatchBadge').classList.remove('hidden');
+            document.getElementById('openLogsBtn').classList.remove('hidden');
+            document.getElementById('leaveArenaBtn').classList.remove('hidden');
+            if (isAdminUnlocked) {
+                document.getElementById('openAdminBtn').classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+        window.leaveArena = function() {
+            const me = playersMap[currentUser?.uid];
+            if (me) {
+                document.getElementById('nationNameInput').value = me.name || '';
+            }
+            if (!isAdminUnlocked) {
+                if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+                if (playersUnsubscribe) { playersUnsubscribe(); playersUnsubscribe = null; }
+                if (alliancesUnsubscribe) { alliancesUnsubscribe(); alliancesUnsubscribe = null; }
+                if (logsUnsubscribe) { logsUnsubscribe(); logsUnsubscribe = null; }
+                playersMap = {};
+                alliancesList = [];
+                logsList = [];
+            }
+            roomData = null;
+            selectedCoord = null;
+            document.getElementById('gameView').classList.add('hidden');
+            document.getElementById('lobbyView').classList.remove('hidden');
+            document.getElementById('liveMatchBadge').classList.add('hidden');
+            document.getElementById('openLogsBtn').classList.add('hidden');
+            document.getElementById('leaveArenaBtn').classList.add('hidden');
+        };
+        // Real-Time Firestore Listeners for Global Arena
+        function subscribeToArena() {
+            if (!db) return;
+            if (roomUnsubscribe) roomUnsubscribe();
+            if (playersUnsubscribe) playersUnsubscribe();
+            if (alliancesUnsubscribe) alliancesUnsubscribe();
+            if (logsUnsubscribe) logsUnsubscribe();
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas',
+GLOBAL_ARENA_ID);
+            roomUnsubscribe = onSnapshot(
+                roomRef,
+                (docSnap) => {
+                    if (!docSnap.exists()) return;
+                    roomData = docSnap.data();
+                    gridSize = roomData.gridSize || GLOBAL_GRID_SIZE;
+                    updatePauseStateUI();
+                    updateJoinLockStateUI();
+                    if (roomData.latestElimination && roomData.latestElimination.id !==
+lastSeenEliminationId) {
+                        if (lastSeenEliminationId !== null) {
+                            showGlobalBanner(
+                                'elimination',
+                                `NATION ELIMINATED: ${roomData.latestElimination.victimName}`,
+                                `A nation has fallen on the battlefield. The attacker's identity remains unknown.`);}lastSeenEliminationId = roomData.latestElimination.id;}renderGrid();renderTileInspector();renderMyDashboard();renderJuryPanel();if (isAdminUnlocked) renderAdminPanel();},(err) => {console.error("Arena snapshot error:", err);});const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`);
+            playersUnsubscribe = onSnapshot(
+                playersCol,
+                (snap) => {
+                    const updated = {};
+                    snap.forEach(d => {
+                        updated[d.id] = d.data();
+                    });
+                    playersMap = updated;
+                    renderGrid();
+                    renderTileInspector();
+                    renderMyDashboard();
+                    renderRoster();
+                    renderAlliances();
+                    renderJuryPanel();
+                    if (isAdminUnlocked) renderAdminPanel();
+                },
+                (err) => {
+                    console.error("Players snapshot error:", err);
+                }
+            );
+            const alliancesCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_alliances_${GLOBAL_ARENA_ID}`);
+            alliancesUnsubscribe = onSnapshot(
+                alliancesCol,
+                (snap) => {
+                    const list = [];
+                    snap.forEach(d => {
+                        list.push({ id: d.id, ...d.data() });
+                    });
+                    alliancesList = list;
+                    renderGrid();
+                    renderAlliances();
+                    renderRoster();
+                    if (isAdminUnlocked) renderAdminPanel();
+                },
+                (err) => {
+                    console.error("Alliances snapshot error:", err);
+                }
+            );
+            const logsCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_logs_${GLOBAL_ARENA_ID}`);
+            logsUnsubscribe = onSnapshot(
+                logsCol,
+                (snap) => {
+                    const entries = [];
+                    snap.forEach(d => {
+                        entries.push({ id: d.id, ...d.data() });
+                    });
+                    entries.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    logsList = entries.slice(0, 120);
+                    renderBattleLogs();
+                    if (isAdminUnlocked) renderAdminPanel();
+                },
+                (err) => {
+                    console.error("Logs snapshot error:", err);
+                }
+            );
+        }
+// Helper to check if match is paused & sync banners/buttons
+        function isGamePaused() {
+            return Boolean(roomData && roomData.paused);
+        }
+        function updatePauseStateUI() {
+            const paused = isGamePaused();
+            const pausedBanner = document.getElementById('gamePausedBanner');
+            const badgeEl = document.getElementById('liveMatchBadge');
+            const dotEl = document.getElementById('liveMatchDot');
+            const badgeTextEl = document.getElementById('liveMatchBadgeText');
+            const adminBtn = document.getElementById('adminTogglePauseBtn');
+            const adminIcon = document.getElementById('adminTogglePauseIcon');
+            const adminLabel = document.getElementById('adminTogglePauseLabel');
+            if (paused) {
+                if (pausedBanner) pausedBanner.classList.remove('hidden');
+                if (badgeEl) {
+                    badgeEl.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 border bg-amber-950/90 border-amber-500 text-amber-300 text-xs font-bold';
+                }
+                if (dotEl) dotEl.className = 'w-2 h-2 bg-amber-400';
+                if (badgeTextEl) badgeTextEl.textContent = 'GAME PAUSED';
+                if (adminBtn) {
+                    adminBtn.className = 'px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-400 text-xs font-bold text-white flex items-center gap-1.5';
+                }
+                if (adminIcon) adminIcon.setAttribute('data-lucide', 'play');
+                if (adminLabel) adminLabel.textContent = 'Start / Resume Game';
+            } else {
+                if (pausedBanner) pausedBanner.classList.add('hidden');
+                if (badgeEl) {
+                    badgeEl.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 theme-accent-box border theme-accent-text text-xs font-bold';
+                }
+                if (dotEl) dotEl.className = 'w-2 h-2 bg-emerald-400 animate-pulse';
+                if (badgeTextEl) badgeTextEl.textContent = 'GLOBAL MAP LIVE';
+                if (adminBtn) {
+                    adminBtn.className = 'px-3 py-1.5 bg-amber-800 hover:bg-amber-700 border border-amber-500 text-xs font-bold text-white flex items-center gap-1.5';
+                }
+                if (adminIcon) adminIcon.setAttribute('data-lucide', 'pause');
+                if (adminLabel) adminLabel.textContent = 'Pause Game';
+            }
+            lucide.createIcons();
+        }
+        // Keep the Admin Join Lock button synced with the shared arena setting.
+        function updateJoinLockStateUI() {
+            const locked = Boolean(roomData && roomData.joinLocked);
+            const btn = document.getElementById('adminToggleJoinLockBtn');
+            const icon = document.getElementById('adminToggleJoinLockIcon');
+            const label = document.getElementById('adminToggleJoinLockLabel');
+            if (!btn) return;
+            if (locked) {
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-400 text-xs font-bold text-white flex items-center gap-1.5';
+                if (icon) icon.setAttribute('data-lucide', 'unlock');
+                if (label) label.textContent = 'Unlock New Players';
+            } else {
+                btn.className = 'px-3 py-1.5 rounded-lg bg-red-900 hover:bg-red-800 border border-red-500 text-xs font-bold text-white flex items-center gap-1.5';
+                if (icon) icon.setAttribute('data-lucide', 'lock');
+                if (label) label.textContent = 'Lock New Players';
+            }
+            lucide.createIcons();
+        }
+        // ADMIN POWER: Prevent new nation registrations while preserving resumes.
+        window.toggleJoinLock = async function() {
+            if (!isAdminUnlocked || !db) return;
+            const nextLocked = !(roomData && roomData.joinLocked);
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas', GLOBAL_ARENA_ID);
+            try {
+                await setDoc(roomRef, { joinLocked: nextLocked }, { merge: true });
+                await recordBattleLog(
+                    'hidden',
+                    null,
+                    nextLocked
+                        ? '[ADMIN] New player registrations were locked.'
+                        : '[ADMIN] New player registrations were reopened.'
+                );
+                showToast(
+                    nextLocked
+                        ? 'New players are now blocked. Existing nations can resume.'
+                        : 'New player registration is now open.',
+                    nextLocked ? 'warning' : 'success'
+                );
+            } catch (err) {
+                console.error('Join lock update error:', err);
+                showToast('Failed to update the Join Lock.', 'error');
+            }
+        };
+        // Guard every player action against paused state & refund AP if an action is blocked mid-flight
+        async function ensureGameActiveOrRefund(apToRefund = 0) {
+            if (!db) return false;
+            let paused = isGamePaused();
+            if (!paused) {
+                try {
+                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas',
+GLOBAL_ARENA_ID);
+                    const freshSnap = await getDoc(roomRef);
+                    if (freshSnap.exists() && freshSnap.data().paused) {
+                        roomData = freshSnap.data();
+                        paused = true;
+                        updatePauseStateUI();
+                    }
+                } catch (e) {
+                    console.error("Pause check error:", e);
+                }
+            }
+            if (paused) {
+                const me = playersMap[currentUser?.uid];
+                if (apToRefund > 0 && me) {
+                    try {
+                        const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                        await updateDoc(myRef, { ap: (me.ap || 0) + apToRefund });
+                    } catch (refundErr) {
+                        console.error("AP refund error:", refundErr);
+                    }
+                }
+                showToast("Game is currently PAUSED. Action cancelled — 0 AP spent (any AP refunded).", "warning");
+                return false;
+            }
+            return true;
+        }
+        // ADMIN POWER: Start / Pause Game
+        window.toggleGamePause = async function() {
+            if (!isAdminUnlocked || !db) return;
+            const nextPaused = !isGamePaused();
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas',
+GLOBAL_ARENA_ID);
+                await setDoc(roomRef, { paused: nextPaused }, { merge: true });
+                await recordBattleLog(
+                    'public',
+                    nextPaused
+                        ? `⏸️ COMMAND PAUSED THE GAME. All player actions are frozen.`
+                        : `▶️ COMMAND RESUMED THE GAME. Tactical actions are live again.`,
+                    nextPaused
+                        ? `⏸️ [ADMIN PAUSE] Game paused by Command.`
+                        : `▶️ [ADMIN RESUME] Game resumed by Command.`
+                );
+                showToast(nextPaused ? "Game PAUSED. All player actions are now blocked." :
+"Game RESUMED. Players can act again.", nextPaused ? "warning" : "success");
+            } catch (err) {
+                console.error("Toggle pause error:", err);
+                showToast("Failed to update game pause state.", "error");
+            }
+        };
+        // Render Tactical 10x10 Grid (A-J Left Axis, 1-10 Top Axis)
+        function renderGrid() {
+            const gridEl = document.getElementById('tacticalGrid');
+            if (!gridEl) return;
+            const me = playersMap[currentUser?.uid];
+            const alivePlayers = Object.values(playersMap).filter(p => p.alive);
+            const occupiedMap = {};
+            alivePlayers.forEach(p => {
+                occupiedMap[`${p.x},${p.y}`] = p;
+            });
+// 11 columns: 1 label column + 10 grid columns
+            gridEl.style.gridTemplateColumns = `24px repeat(${gridSize}, minmax(0, 1fr))`;
+            let html = `<div class="flex items-center justify-center text-[10px] font-bold theme-text-muted"></div>`;
+            for (let x = 0; x < gridSize; x++) {
+                html += `<div class="flex items-center justify-center text-[10px] font-bold theme-text-muted">${x + 1}</div>`;
+            }
+            for (let y = 0; y < gridSize; y++) {
+                const rowLetter = String.fromCharCode(65 + y);
+                html += `<div class="flex items-center justify-center text-[10px] font-bold theme-text-muted">${rowLetter}</div>`;
+                for (let x = 0; x < gridSize; x++) {
+                    const occupant = occupiedMap[`${x},${y}`];
+                    const isMe = occupant && occupant.uid === currentUser?.uid;
+                    const isSelected = selectedCoord && selectedCoord.x === x && selectedCoord.y
+=== y;
+                    let isMoveTile = false;
+                    let isInRange = false;
+                    let isPublicAlly = false;
+                    if (me && me.alive && !isGamePaused()) {
+                        const dist = Math.abs(me.x - x) + Math.abs(me.y - y);
+                        if (dist === 1 && !occupant && me.ap >= 1) {
+                            isMoveTile = true;
+                        }
+                        if (isTileInRange(me.x, me.y, x, y, me.range || 1)) {
+                            isInRange = true;
+                        }
+                    }
+                    if (occupant && me && !isMe && sharePublicAlliance(me.uid, occupant.uid)) {
+                        isPublicAlly = true;
+                    }
+                    let cellClasses = 'relative rounded-none aspect-square border flex flex-col items-center justify-center cursor-pointer transition select-none overflow-hidden ';
+                    if (isSelected) {
+                        cellClasses += 'ring-2 ring-amber-400 border-amber-400 ';
+                    } else if (isMe) {
+                        cellClasses += 'border-emerald-400 bg-emerald-500/20 tile-pulse ';
+                    } else if (isPublicAlly) {
+                        cellClasses += 'border-sky-400 bg-sky-500/20 ';
+                    } else if (occupant && isInRange) {
+                        cellClasses += 'border-red-400 bg-red-500/20 ';
+                    } else if (isMoveTile) {
+                        cellClasses += 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 ';
+                    } else if (isInRange) {
+                        cellClasses += 'border-red-400/30 bg-red-500/5 hover:opacity-85 ';
+                    } else {
+                        cellClasses += 'theme-panel hover:opacity-85 ';
+                    }
+                    if (occupant) {
+                        cellClasses += isMe ? 'theme-accent-text font-bold' : 'theme-text-primary';
+                        html += `
+                            <div onclick="selectGridTile(${x}, ${y})" class="${cellClasses}" title="${escapeHtml(occupant.name)} (${formatCoord(x, y)})">
+                                ${renderNationFlagHtml(occupant, 'w-5 h-5 sm:w-6 sm:h-6')}
+                                <span class="text-[8px] sm:text-[9px] leading-tight truncate max-w-[92%] px-0.5 mt-0.5">${escapeHtml(occupant.name)}</span>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div onclick="selectGridTile(${x}, ${y})" class="${cellClasses}" title="Sector ${formatCoord(x, y)}">
+                                <span class="text-[9px] theme-text-muted opacity-50">${formatCoord(x, y)}
+</span>
+                            </div>
+                        `;
+                    }
+                }
+            }
+            gridEl.innerHTML = html;
+        }
+        window.selectGridTile = function(x, y) {
+            selectedCoord = { x, y };
+            renderGrid();
+            renderTileInspector();
+        };
+        // Contextual Inspector for Selected Tile
+        function renderTileInspector() {
+            const inspector = document.getElementById('tileInspector');
+            if (!inspector) return;
+            if (!selectedCoord) {
+                inspector.innerHTML = `
+                    <div class="text-xs theme-text-muted">
+                        <span class="font-bold theme-text-primary">Select any grid space or player on the grid</span> to move, fire, or transfer AP.
+                    </div>
+                `;
+                return;
+            }
+            const { x, y } = selectedCoord;
+            const coordLabel = formatCoord(x, y);
+            const me = playersMap[currentUser?.uid];
+            const occupant = Object.values(playersMap).find(p => p.alive && p.x === x && p.y ===
+y);
+            if (!me || !me.alive) {
+                inspector.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-xs">
+                        ${occupant ? renderNationFlagHtml(occupant, 'w-7 h-7') : ''}
+                        <div>
+                            <span class="font-bold theme-text-primary">Sector ${coordLabel}:</span>
+                            <span class="theme-text-muted ml-1">${occupant ? `${escapeHtml(occupant.name)}` : 'Empty terrain'}</span>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            if (occupant && occupant.uid === me.uid) {
+                inspector.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-xs">
+                        ${renderNationFlagHtml(me, 'w-7 h-7')}
+                        <div>
+                            <span class="font-bold theme-accent-text">Your Nation (${escapeHtml(me.name)}) at ${coordLabel}</span>
+                            <span class="block text-[11px] theme-text-muted">Click an adjacent
+orthogonal tile to move (1 AP), or click a nation inside your range pattern.</span>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            const dist = Math.abs(me.x - x) + Math.abs(me.y - y);
+            if (occupant) {
+                const paused = isGamePaused();
+                const inRange = isTileInRange(me.x, me.y, x, y, me.range || 1);
+                const isAlly = sharePublicAlliance(me.uid, occupant.uid);
+                inspector.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-xs">
+                        ${renderNationFlagHtml(occupant, 'w-7 h-7')}
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold theme-text-primary">${escapeHtml(occupant.name)}</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded theme-panel border theme-text-muted">${coordLabel} (Dist: ${dist})</span>
+                                ${isAlly ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-900/50 text-sky-300 border border-sky-500/40">PUBLIC ALLY</span>` : ''}
+                            </div>
+                            <span class="block text-[11px] theme-text-muted">${paused ? 'Game is PAUSED — actions disabled.' : (inRange ? 'Target within your Range Level ' + (me.range || 1) +
+' pattern.' : `Out of range for Range Level ${me.range || 1}.`)}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="executeShoot('${occupant.uid}')" ${(paused || !inRange || me.ap
+< 1) ? 'disabled' : ''}
+                            class="px-3 py-1.5 rounded-lg bg-red-800 hover:bg-red-700 border border-red-500 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed">
+                            Shoot (-1 HP / 1 AP)
+                        </button>
+                        <button onclick="executeTransferAP('${occupant.uid}')" ${(paused || !inRange ||
+me.ap < 1) ? 'disabled' : ''}
+                            class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-600 border border-amber-400 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed">
+                            Send 1 AP
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            const paused = isGamePaused();
+            const canMove = !paused && dist === 1 && me.ap >= 1;
+            inspector.innerHTML = `
+                <div class="text-xs">
+                    <span class="font-bold theme-text-primary">Empty Sector ${coordLabel}</span>
+                    <span class="block text-[11px] theme-text-muted">${paused ? 'Game is PAUSED— movement disabled.' : `Distance: ${dist} space(s) ${dist === 1 ? '(Adjacent orthogonal tile)' :
+'(Move requires 1 adjacent non-diagonal step)'}`}</span>
+                </div>
+                <button onclick="executeMove(${x}, ${y})" ${!canMove ? 'disabled' : ''}
+                    class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-400 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed shrink-0">
+                    Move Here (1 AP)
+                </button>
+            `;
+        }
+// Action 1: Orthogonal Move (1 AP)
+        window.executeMove = async function(tx, ty) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            if (!me || !me.alive || me.ap < 1) return;
+            const dist = Math.abs(me.x - tx) + Math.abs(me.y - ty);
+            if (dist !== 1) {
+                showToast("You can only move 1 orthogonal space (no diagonals).", "warning");
+                return;
+            }
+            const occupied = Object.values(playersMap).some(p => p.alive && p.x === tx && p.y
+=== ty);
+            if (occupied) {
+                showToast("That sector is occupied.", "warning");
+                return;
+            }
+            const fromCoord = formatCoord(me.x, me.y);
+            const toCoord = formatCoord(tx, ty);
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                await updateDoc(myRef, {
+                    x: tx,
+                    y: ty,
+                    ap: me.ap - 1
+                });
+                selectedCoord = { x: tx, y: ty };
+                await recordBattleLog(
+                    'public',
+                    `🧭 ${me.name} moved from ${fromCoord} to ${toCoord}.`,
+                    `🧭 ${me.name} moved from ${fromCoord} to ${toCoord} [1 AP spent; ${me.ap - 1}
+AP left].`
+                );
+                showToast(`Moved to ${toCoord} (-1 AP).`, "success");
+            } catch (err) {
+                console.error("Move error:", err);
+                showToast("Move failed.", "error");
+            }
+        };
+        // Action 2: Shoot Nation Within Range (1 AP -> 1 Damage)
+        window.executeShoot = async function(targetUid) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            const target = playersMap[targetUid];
+            if (!me || !me.alive || !target || !target.alive || me.ap < 1) return;
+            if (!isTileInRange(me.x, me.y, target.x, target.y, me.range || 1)) {
+                showToast("Target is outside your range pattern.", "warning");
+                return;
+            }
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                const targetRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, target.uid);
+                const newHp = Math.max(0, (target.hp || 3) - 1);
+                const eliminated = newHp === 0;
+                await updateDoc(myRef, { ap: me.ap - 1 });
+                await updateDoc(targetRef, {
+                    hp: newHp,
+                    alive: !eliminated
+                });
+                if (eliminated) {
+                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'tnt_arenas',
+GLOBAL_ARENA_ID);
+                    await updateDoc(roomRef, {
+                        latestElimination: {
+                            id: `${Date.now()}_${target.uid}`,
+                            victimName: target.name,
+                            victimUid: target.uid
+                        }
+                    });
+                    await recordBattleLog(
+                        'public',
+                        `💀 ${target.name} at ${formatCoord(target.x, target.y)} was ELIMINATED!
+(Attacker unknown)`,
+                        `💀 [KILL] ${me.name} (${formatCoord(me.x, me.y)}) eliminated ${target.name}
+(${formatCoord(target.x, target.y)}) [1 AP spent].`
+                    );
+                    showToast(`Eliminated ${target.name}!`, "success");
+                } else {
+                    await recordBattleLog(
+                        'public',
+                        `💥 ${me.name} fired on ${target.name} at ${formatCoord(target.x, target.y)} (-1
+HP).`,
+                        `💥 [HIT] ${me.name} shot ${target.name} (${formatCoord(target.x, target.y)}) —
+${target.name} now at ${newHp}/${target.maxHp} HP.`
+                    );
+                    showToast(`Direct hit on ${target.name} (-1 HP)!`, "success");
+                }
+            } catch (err) {
+                console.error("Shoot error:", err);
+                showToast("Attack failed.", "error");
+            }
+        };
+        // Action 3: Transfer 1 AP to Nearby Nation Within Range
+        window.executeTransferAP = async function(targetUid) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            const target = playersMap[targetUid];
+            if (!me || !me.alive || !target || !target.alive || me.ap < 1) return;
+            if (!isTileInRange(me.x, me.y, target.x, target.y, me.range || 1)) {
+                showToast("Nation is outside your range pattern.", "warning");
+                return;
+            }
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                const targetRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, target.uid);
+                await updateDoc(myRef, { ap: me.ap - 1 });
+                await updateDoc(targetRef, { ap: (target.ap || 0) + 1 });
+                await recordBattleLog(
+                    'hidden',
+                    null,
+                    `🔋 [AP TRANSFER] ${me.name} transferred 1 AP to ${target.name} (${me.name}:
+${me.ap - 1} AP, ${target.name}: ${(target.ap || 0) + 1} AP).`
+                );
+                showToast(`Transferred 1 AP to ${target.name}!`, "success");
+            } catch (err) {
+                console.error("Transfer AP error:", err);
+                showToast("AP transfer failed.", "error");
+            }
+        };
+        // Render Current Player's Dashboard
+        function renderMyDashboard() {
+            const me = playersMap[currentUser?.uid];
+            if (!me) {
+                document.getElementById('myFlagContainer').innerHTML = `<i data-lucide="eye"
+class="w-5 h-5 theme-accent-text"></i>`;
+                document.getElementById('myName').textContent = 'Spectator';
+                document.getElementById('myCoordsText').textContent = 'Observing Global Arena';
+                const statusBadge = document.getElementById('myStatusBadge');
+                statusBadge.textContent = 'SPECTATING';
+                statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-950 text-sky-300 border border-sky-700';
+                document.getElementById('aliveStatsSection').classList.add('hidden');
+                document.getElementById('juryPanelSection').classList.add('hidden');
+                document.getElementById('spectatorNoticeSection').classList.remove('hidden');
+                document.getElementById('claimApBtn').classList.add('hidden');
+                document.getElementById('apWindowHint').classList.add('hidden');
+                document.getElementById('newAllianceBtn').classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+            document.getElementById('spectatorNoticeSection').classList.add('hidden');
+            document.getElementById('claimApBtn').classList.remove('hidden');
+            document.getElementById('apWindowHint').classList.remove('hidden');
+            document.getElementById('newAllianceBtn').classList.remove('hidden');
+            document.getElementById('myFlagContainer').innerHTML = renderNationFlagHtml(me,
+'w-full h-full');
+            document.getElementById('myName').textContent = me.name;
+            document.getElementById('myCoordsText').textContent = `Sector ${formatCoord(me.x, me.y)}`;
+            const statusBadge = document.getElementById('myStatusBadge');
+            if (me.alive) {
+                statusBadge.textContent = 'ACTIVE';
+                statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full theme-accent-box theme-accent-text border';
+                document.getElementById('aliveStatsSection').classList.remove('hidden');
+                document.getElementById('juryPanelSection').classList.add('hidden');
+            } else {
+                statusBadge.textContent = 'THE JURY';
+                statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-700';
+                document.getElementById('aliveStatsSection').classList.add('hidden');
+                document.getElementById('juryPanelSection').classList.remove('hidden');
+            }
+            let heartsHtml = '';
+            for (let i = 0; i < (me.maxHp || 3); i++) {
+                heartsHtml += i < me.hp ? '<span>❤️</span>' : '<span class="opacity-25">🖤</ span>';
+            }
+            document.getElementById('myHeartsDisplay').innerHTML = heartsHtml;
+            document.getElementById('myApDisplay').textContent = me.ap ?? 0;
+            const currentRange = me.range ?? 1;
+            const nextUpgradeCost = getRangeUpgradeCost(currentRange);
+            const paused = isGamePaused();
+            document.getElementById('myRangeDisplay').textContent = currentRange >= 5 ? `Lv.${currentRange} (MAX)` : `Lv.${currentRange}`;
+            document.getElementById('upgradeRangeBtn').disabled = paused || !me.alive ||
+currentRange >= 5;
+            const costBadgeEl = document.getElementById('upgradeRangeCostBadge');
+            if (costBadgeEl) {
+                costBadgeEl.textContent = currentRange >= 5 ? 'MAX' : `${nextUpgradeCost} AP`;
+            }
+            const rangeDescEl = document.getElementById('upgradeRangeDesc');
+            if (rangeDescEl) {
+                rangeDescEl.textContent = currentRange >= 5 ? 'Maximum Range (Lv.5) Reached' :
+`Preview Lv.${currentRange + 1} (${nextUpgradeCost} AP)`;
+            }
+            document.getElementById('repairHullBtn').disabled = paused || !me.alive || me.ap < 2 ||
+me.hp >= (me.maxHp || 3);
+            const slotInfo = getCurrentGMT8ApWindow();
+            const claimBtn = document.getElementById('claimApBtn');
+            const claimLabel = document.getElementById('claimApLabel');
+            const hint = document.getElementById('apWindowHint');
+            if (paused) {
+                claimBtn.disabled = true;
+                claimBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                claimLabel.textContent = 'Game Paused';
+                hint.textContent = 'Actions frozen by Command';
+            } else if (!me.alive) {
+                claimBtn.disabled = true;
+                claimLabel.textContent = 'Eliminated';
+                hint.textContent = 'In The Jury';
+            } else if (me.lastClaimedSlot === slotInfo.slotId) {
+                claimBtn.disabled = true;
+                claimBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                claimLabel.textContent = `${slotInfo.label} Claimed`;
+                hint.textContent = 'Next drop at 1100 / 2200 GMT+8';
+            } else {
+                claimBtn.disabled = false;
+                claimBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                claimLabel.textContent = `Claim +1 AP (${slotInfo.label})`;
+                hint.textContent = 'GMT+8 AP Drop Ready!';
+            }
+        }
+        // Claim Scheduled +1 AP Drop (11:00 or 22:00 GMT+8)
+        window.claimScheduledAP = async function() {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            if (!me || !me.alive) return;
+            const slotInfo = getCurrentGMT8ApWindow();
+            if (me.lastClaimedSlot === slotInfo.slotId) {
+                showToast(`You already claimed the ${slotInfo.label} (GMT+8) AP drop.`, "info");
+                return;
+            }
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                await updateDoc(myRef, {
+                    ap: (me.ap || 0) + 1,
+                    lastClaimedSlot: slotInfo.slotId
+                });
+                await recordBattleLog(
+                    'hidden',
+                    null,
+                    `⚡ [AP DROP] ${me.name} claimed +1 scheduled AP (${slotInfo.label} GMT+8;
+now ${(me.ap || 0) + 1} AP).`
+                );
+                showToast(`+1 Action Point claimed (${slotInfo.label} GMT+8)!`, "success");
+            } catch (err) {
+                console.error("Claim AP error:", err);
+                showToast("Failed to claim AP.", "error");
+            }
+        };
+        // Open Range Upgrade Visual Preview Modal before confirming AP spend
+        window.openRangeUpgradePreview = function() {
+            if (isGamePaused()) {
+                showToast("Game is currently PAUSED. Upgrades are disabled.", "warning");
+                return;
+            }
+            const me = playersMap[currentUser?.uid];
+            if (!me || !me.alive) return;
+            const currentRange = Math.max(1, Math.min(5, Number(me.range) || 1));
+            if (currentRange >= 5) {
+                showToast("Range is already at Level 5 (MAX).", "warning");
+                return;
+            }
+            const nextRange = currentRange + 1;
+            const cost = getRangeUpgradeCost(currentRange);
+            document.getElementById('rangePreviewTitle').innerHTML = `
+                <i data-lucide="maximize-2" class="w-4 h-4 theme-accent-text"></i>
+                Range Level ${currentRange} → Level ${nextRange}${nextRange === 5 ? ' (MAX)' :
+''}
+            `;
+            document.getElementById('rangePreviewSubtitle').textContent =
+                `Preview of firing & AP transfer coverage around your nation (${cost} AP required).`;
+            document.getElementById('rangePreviewCostText').textContent = `${cost} AP (You have
+${me.ap} AP)`;
+            const confirmBtn = document.getElementById('confirmRangeUpgradeBtn');
+            confirmBtn.disabled = me.ap < cost;
+            confirmBtn.textContent = me.ap < cost ? `Need ${cost} AP` : `Confirm Upgrade (${cost}
+AP)`;
+            // Render 11x11 centered tactical pattern grid (5 spaces in every direction around center 5,5)
+            const previewGrid = document.getElementById('rangePreviewGrid');
+            previewGrid.style.gridTemplateColumns = 'repeat(11, minmax(0, 1fr))';
+            const cx = 5, cy = 5;
+            let gridHtml = '';
+            for (let y = 0; y < 11; y++) {
+                for (let x = 0; x < 11; x++) {
+                    const isCenter = (x === cx && y === cy);
+                    const inCurr = isTileInRange(cx, cy, x, y, currentRange);
+                    const inNext = isTileInRange(cx, cy, x, y, nextRange);
+                    if (isCenter) {
+                        gridHtml += `
+                            <div class="rounded-none aspect-square bg-emerald-600 border border-emerald-300 flex items-center justify-center text-[9px] font-bold text-white" title="Your Nation">
+                                YOU
+                            </div>
+                        `;
+                    } else if (inCurr) {
+                        gridHtml += `
+                            <div class="rounded-none aspect-square bg-emerald-500/35 border border-emerald-400/70 flex items-center justify-center text-[8px] theme-accent-text" title="Current Level${currentRange} Range">
+                                •
+                            </div>
+                        `;
+                    } else if (inNext) {
+                        gridHtml += `
+                            <div class="rounded-none aspect-square bg-amber-500/35 border border-amber-400 flex items-center justify-center text-[8px] font-bold text-amber-300" title="New Tile Unlocked in Level ${nextRange}">
+                                +
+                            </div>
+                        `;
+                    } else {
+                        gridHtml += `<div class="rounded-none aspect-square theme-panel border opacity-45"></div>`;
+                    }
+                }
+            }
+            previewGrid.innerHTML = gridHtml;
+            openModal('rangePreviewModal');
+        };
+        window.confirmRangeUpgrade = function() {
+            closeModal('rangePreviewModal');
+            upgradeStat('range');
+        };
+        // Self Upgrade Stat (Range or Health)
+        window.upgradeStat = async function(type) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            if (!me || !me.alive) return;
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                if (type === 'range') {
+                    const currentRange = Math.max(1, Math.min(5, Number(me.range) || 1));
+                    if (currentRange >= 5) {
+                        showToast("Shooting range is already at maximum level 5.", "warning");
+                        return;
+                    }
+                    const cost = getRangeUpgradeCost(currentRange);
+                    if (me.ap < cost) {
+                        showToast(`You need ${cost} AP to upgrade to Range Level ${currentRange +
+1}.`, "warning");
+                        return;
+                    }
+                    const newRange = Math.min(5, currentRange + 1);
+                    await updateDoc(myRef, {
+                        range: newRange,
+                        ap: me.ap - cost
+                    });
+                    await recordBattleLog(
+                        'hidden',
+                        null,
+                        `🔭 [UPGRADE] ${me.name} upgraded range to Level ${newRange} [${cost} AP
+spent].`
+                    );
+                    showToast(`Range upgraded to Level ${newRange}${newRange >= 5 ? ' (MAX)' :
+''}!`, "success");
+                } else if (type === 'repair') {
+                    if (me.ap < 2) return;
+                    const newHp = Math.min((me.maxHp || 3), me.hp + 1);
+                    await updateDoc(myRef, {
+                        hp: newHp,
+                        ap: me.ap - 2
+                    });
+                    await recordBattleLog(
+                        'hidden',
+                        null,
+                        `🛠️ [REPAIR] ${me.name} restored health to ${newHp}/${me.maxHp} [2 AP
+spent].`
+                    );
+                    showToast(`Hull repaired to ${newHp}/${me.maxHp} HP!`, "success");
+                }
+            } catch (err) {
+                console.error("Upgrade error:", err);
+                showToast("Upgrade failed.", "error");
+            }
+        };
+        window.switchAllianceTab = function(tab) {
+            activeAllianceTab = tab;
+            const btnPub = document.getElementById('tabPublicAlliances');
+            const btnPrv = document.getElementById('tabPrivateAlliances');
+            if (tab === 'public') {
+                btnPub.className = 'py-1.5 px-2 rounded-lg text-xs font-bold theme-accent-box theme-accent-text border transition';
+                btnPrv.className = 'py-1.5 px-2 rounded-lg text-xs font-bold theme-text-muted hover:theme-text-primary transition';
+            } else {
+                btnPrv.className = 'py-1.5 px-2 rounded-lg text-xs font-bold theme-accent-box theme-accent-text border transition';
+                btnPub.className = 'py-1.5 px-2 rounded-lg text-xs font-bold theme-text-muted hover:theme-text-primary transition';
+            }
+            renderAlliances();
+        };
+        function sharePublicAlliance(uidA, uidB) {
+            return alliancesList.some(a =>
+                a.isPublic &&
+                Array.isArray(a.members) &&
+                a.members.includes(uidA) &&
+                a.members.includes(uidB)
+            );
+        }
+        // Render Alliances Tab List (Public vs Secret)
+        function renderAlliances() {
+            const container = document.getElementById('alliancesListContainer');
+            if (!container) return;
+            const myUid = currentUser?.uid;
+            let filtered = [];
+            if (activeAllianceTab === 'public') {
+                filtered = alliancesList.filter(a => a.isPublic);
+            } else {
+                filtered = alliancesList.filter(a => !a.isPublic && Array.isArray(a.members) &&
+a.members.includes(myUid));
+            }
+            if (filtered.length === 0) {
+                container.innerHTML = activeAllianceTab === 'public'
+                    ? `<div class="text-xs theme-text-muted italic py-3 text-center">No alliances have
+been publicly announced yet.</div>`
+                    : `<div class="text-xs theme-text-muted italic py-3 text-center">You are not part of
+any secret pacts.</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(a => {
+                const memberLabels = (a.members || []).map(uid => {
+                    const p = playersMap[uid];
+                    return p ? escapeHtml(p.name) : 'Unknown';
+                }).join(', ');
+                const canAnnounce = !a.isPublic && Array.isArray(a.members) &&
+a.members.includes(myUid);
+                return `
+                    <div class="p-2.5 rounded-xl theme-sub border ${a.isPublic ? 'border-emerald-500/40' : 'border-amber-500/40'} space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold ${a.isPublic ? 'theme-accent-text' : 'text-amber-500'}">${escapeHtml(a.name)}</span>
+                            ${canAnnounce ? `
+                                <button onclick="makeAlliancePublic('${a.id}')" class="px-2 py-0.5 rounded theme-accent-box border text-[10px] font-bold theme-accent-text">
+                                    Announce Publicly
+                                </button>
+                            ` : `<span class="text-[10px] theme-text-muted">${a.isPublic ? 'PUBLIC' :
+'SECRET'}</span>`}
+                        </div>
+                        <p class="text-[11px] theme-text-muted">Members: ${memberLabels}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+        function populateAllianceMemberCheckboxes() {
+            const box = document.getElementById('allianceMemberCheckboxes');
+            const me = playersMap[currentUser?.uid];
+            const others = Object.values(playersMap).filter(p => p.alive && p.uid !==
+currentUser?.uid);
+            if (!me || others.length === 0) {
+                box.innerHTML = `<p class="text-xs theme-text-muted">No other active nations
+available to ally with yet.</p>`;
+                return;
+            }
+            box.innerHTML = others.map(p => `
+                <label class="flex items-center gap-2 text-xs theme-text-primary cursor-pointer p-1 hover:bg-emerald-500/10 rounded">
+                    <input type="checkbox" value="${p.uid}" class="alliance-member-cb accent-emerald-500">
+                    ${renderNationFlagHtml(p, 'w-4 h-4')}
+                    <span>${escapeHtml(p.name)} (${formatCoord(p.x, p.y)})</span>
+                </label>
+            `).join('');
+        }
+        window.submitCreateAlliance = async function() {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            if (!me) return;
+            const name = document.getElementById('allianceNameInput').value.trim();
+            if (!name) {
+                showToast("Enter an alliance name.", "warning");
+                return;
+            }
+            const isPublic = document.getElementById('allianceVisibilitySelect').value === 'public';
+            const checked = Array.from(document.querySelectorAll('.alliance-member-cb:checked')).map(cb => cb.value);
+            if (checked.length === 0) {
+                showToast("Select at least one other nation.", "warning");
+                return;
+            }
+            const memberUids = Array.from(new Set([me.uid, ...checked]));
+            try {
+                const alliancesCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_alliances_${GLOBAL_ARENA_ID}`);
+                await addDoc(alliancesCol, {
+                    name: name,
+                    isPublic: isPublic,
+                    members: memberUids,
+                    createdBy: me.uid,
+                    createdAt: serverTimestamp()
+                });
+                const memberNames = memberUids.map(uid => playersMap[uid]?.name || uid).join(',');
+                if (isPublic) {
+                    await recordBattleLog(
+                        'public',
+                        `🤝 Public Alliance "${name}" formed by: ${memberNames}.`,
+                        `🤝 Public Alliance "${name}" formed by: ${memberNames}.`
+                    );
+                } else {
+                    await recordBattleLog(
+                        'hidden',
+                        null,
+                        `🕵️ [SECRET ALLIANCE] "${name}" formed by: ${memberNames}.`
+                    );
+                }
+                closeModal('createAllianceModal');
+                showToast(isPublic ? `Public Alliance "${name}" formed!` : `Secret Alliance "${name}"
+formed!`, "success");
+            } catch (err) {
+                console.error("Create alliance error:", err);
+                showToast("Failed to form alliance.", "error");
+            }
+        };
+        window.makeAlliancePublic = async function(allianceId) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            try {
+                const allianceObj = alliancesList.find(a => a.id === allianceId);
+                const aRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_alliances_${GLOBAL_ARENA_ID}`, allianceId);
+                await updateDoc(aRef, { isPublic: true });
+                if (allianceObj) {
+                    const memberNames = (allianceObj.members || []).map(uid =>
+playersMap[uid]?.name || uid).join(', ');
+                    await recordBattleLog(
+                        'public',
+                        `📢 Secret Pact "${allianceObj.name}" was publicly revealed (${memberNames})!`,
+                        `📢 Secret Pact "${allianceObj.name}" was publicly revealed (${memberNames})!`
+                    );
+                }
+                showToast("Alliance publicly announced on the map!", "success");
+            } catch (err) {
+                console.error("Publish alliance error:", err);
+                showToast("Failed to publish alliance.", "error");
+            }
+        };
+        // THE JURY VOTING SYSTEM (Active when >= 3 players are dead; AP granted at 2200 GMT+8)
+        function renderJuryPanel() {
+            const me = playersMap[currentUser?.uid];
+            if (!me || me.alive) return;
+            const allPlayers = Object.values(playersMap);
+            const deadPlayers = allPlayers.filter(p => !p.alive);
+            const alivePlayers = allPlayers.filter(p => p.alive);
+            document.getElementById('juryDeadCountBadge').textContent = `${deadPlayers.length}/3 Dead`;
+            const container = document.getElementById('juryVotingControls');
+            if (deadPlayers.length < 3) {
+                container.innerHTML = `
+                    <div class="p-2.5 rounded-lg theme-sub border text-[11px] theme-text-secondary">
+                        Jury voting unlocks once at least <strong>3 players</strong> have been
+eliminated (currently ${deadPlayers.length}).
+                    </div>
+                `;
+                return;
+            }
+            if (alivePlayers.length === 0) {
+                container.innerHTML = `<div class="text-xs theme-text-muted">No surviving nations
+left to vote for.</div>`;
+                return;
+            }
+            const voteCounts = {};
+            deadPlayers.forEach(dp => {
+                if (dp.juryVoteUid) {
+                    voteCounts[dp.juryVoteUid] = (voteCounts[dp.juryVoteUid] || 0) + 1;
+                }
+            });
+            container.innerHTML = `
+                <div class="space-y-1.5">
+                    ${alivePlayers.map(ap => {
+                        const isMyVote = me.juryVoteUid === ap.uid;
+                        const count = voteCounts[ap.uid] || 0;
+                        return `
+                            <button onclick="castJuryVote('${ap.uid}')"
+                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg border text-xs transition ${isMyVote ? 'bg-red-950/70 border-red-400 text-white font-bold' : 'theme-sub theme-text-secondary hover:border-emerald-400/50'}">
+                                <span class="flex items-center gap-2">${renderNationFlagHtml(ap, 'w-4 h-4')} ${escapeHtml(ap.name)}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-black/40 text-amber-400">${count} vote${count === 1 ? '' : 's'} ${isMyVote ? '(Your Vote)' : ''}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                <button onclick="openModal('juryHostModal')" class="w-full mt-2 py-2 px-3 rounded-lg bg-red-950 hover:bg-red-900 border border-red-700 text-[11px] font-bold text-red-200 transition">
+                    22:00 GMT+8 Tally & Award +1 AP
+                </button>
+            `;
+        }
+        window.castJuryVote = async function(targetUid) {
+            if (!(await ensureGameActiveOrRefund(0))) return;
+            const me = playersMap[currentUser?.uid];
+            if (!me || me.alive) return;
+            const deadCount = Object.values(playersMap).filter(p => !p.alive).length;
+            if (deadCount < 3) {
+                showToast("At least 3 players must be dead before Jury voting opens.", "warning");
+                return;
+            }
+            try {
+                const myRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, me.uid);
+                await updateDoc(myRef, { juryVoteUid: targetUid });
+                showToast("Jury vote recorded!", "success");
+            } catch (err) {
+                console.error("Jury vote error:", err);
+                showToast("Failed to cast vote.", "error");
+            }
+        };
+        function populateJuryHostSummary() {
+            const allPlayers = Object.values(playersMap);
+            const deadPlayers = allPlayers.filter(p => !p.alive);
+            const alivePlayers = allPlayers.filter(p => p.alive);
+            const summaryEl = document.getElementById('juryHostSummary');
+            const awardBtn = document.getElementById('awardJuryWinnerBtn');
+            if (deadPlayers.length < 3) {
+                summaryEl.innerHTML = `<p class="text-red-400">Only ${deadPlayers.length}
+player(s) eliminated. Minimum 3 dead players required.</p>`;
+                awardBtn.disabled = true;
+                return;
+            }
+            const counts = {};
+            deadPlayers.forEach(dp => {
+                if (dp.juryVoteUid && playersMap[dp.juryVoteUid]?.alive) {
+                    counts[dp.juryVoteUid] = (counts[dp.juryVoteUid] || 0) + 1;
+                }
+            });
+            const sorted = alivePlayers
+                .map(p => ({ player: p, votes: counts[p.uid] || 0 }))
+                .sort((a, b) => b.votes - a.votes);
+            if (sorted.length === 0 || sorted[0].votes === 0) {
+                summaryEl.innerHTML = `<p>No Jury votes have been cast yet.</p>`;
+                awardBtn.disabled = true;
+                return;
+            }
+            awardBtn.disabled = false;
+            summaryEl.innerHTML = sorted.map((item, idx) => `
+                <div class="flex items-center justify-between ${idx === 0 ? 'theme-accent-text font-bold' : ''}">
+                    <span>${idx === 0 ? '👑 ' : ''}${escapeHtml(item.player.name)}</span>
+                    <span>${item.votes} vote(s)</span>
+                </div>
+            `).join('');
+        }
+        window.awardJuryWinnerAP = async function() {
+            const allPlayers = Object.values(playersMap);
+            const deadPlayers = allPlayers.filter(p => !p.alive);
+            const alivePlayers = allPlayers.filter(p => p.alive);
+            if (deadPlayers.length < 3) return;
+            const counts = {};
+            deadPlayers.forEach(dp => {
+                if (dp.juryVoteUid && playersMap[dp.juryVoteUid]?.alive) {
+                    counts[dp.juryVoteUid] = (counts[dp.juryVoteUid] || 0) + 1;
+                }
+            });
+            let topPlayer = null;
+            let topVotes = 0;
+            alivePlayers.forEach(p => {
+                const v = counts[p.uid] || 0;
+                if (v > topVotes) {
+                    topVotes = v;
+                    topPlayer = p;
+                }
+            });
+            if (!topPlayer || topVotes === 0) {
+                showToast("No votes cast yet.", "warning");
+                return;
+            }
+            try {
+                const winnerRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, topPlayer.uid);
+                await updateDoc(winnerRef, {
+                    ap: (topPlayer.ap || 0) + 1
+                });
+                await recordBattleLog(
+                    'public',
+                    `⚖️ THE JURY awarded +1 Bonus AP to ${topPlayer.name} (${topVotes} vote${topVotes === 1 ? '' : 's'})!`,
+                    `⚖️ THE JURY awarded +1 Bonus AP to ${topPlayer.name} (${topVotes} votes;
+now ${(topPlayer.ap || 0) + 1} AP).`
+                );
+                for (const p of Object.values(playersMap)) {
+                    if (p.juryVoteUid) {
+                        const pRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, p.uid);
+                        await updateDoc(pRef, { juryVoteUid: null });
+                    }
+                }
+                closeModal('juryHostModal');
+                showToast(`Jury +1 AP awarded to ${topPlayer.name} (${topVotes} votes)!`,
+"success");
+            } catch (err) {
+                console.error("Jury award error:", err);
+                showToast("Failed to award Jury AP.", "error");
+            }
+        };
+       // Render Battlefield Intelligence Log (Censored for Players, Uncensored for Admin)
+        function renderBattleLogs() {
+            const container = document.getElementById('battleLogList');
+            const subtitle = document.getElementById('logModeSubtitle');
+            if (!container) return;
+            if (subtitle) {
+                subtitle.textContent = isAdminUnlocked
+                    ? "ADMIN UNLOCKED: Showing full uncensored history including AP transfers, range/HP upgrades, and hidden alliances."
+                    : "Public moves & combat shown. Secret upgrades, AP transfers & private pacts are redacted.";
+            }
+            if (logsList.length === 0) {
+                container.innerHTML = `<div class="text-xs theme-text-muted italic py-6 text-center">No tactical maneuvers logged yet.</div>`;
+                return;
+            }
+            container.innerHTML = logsList.map(entry => {
+                const timeStr = entry.createdAtMs
+                    ? new Date(entry.createdAtMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                    : '--:--';
+                if (entry.category === 'hidden' && !isAdminUnlocked) {
+                    return `
+                        <div class="p-2.5 rounded-lg theme-sub border flex items-center justify-between gap-3 opacity-70">
+                            <span class="theme-text-muted italic">[REDACTED CLASSIFIED ACTION —
+Hidden Upgrade / AP Transfer / Secret Pact]</span>
+                            <span class="text-[10px] theme-text-muted shrink-0">${timeStr}</span>
+                        </div>
+                    `;
+                }
+                const textToShow = isAdminUnlocked ? (entry.secretText || entry.publicText) :
+entry.publicText;
+                const isHiddenEntry = entry.category === 'hidden';
+                return `
+                    <div class="p-2.5 rounded-lg ${isHiddenEntry ? 'bg-red-950/30 border-red-800/50' :'theme-sub'} border flex items-start justify-between gap-3">
+                        <span class="${isHiddenEntry ? 'text-red-300' : 'theme-text-primary'} leading-relaxed">${escapeHtml(textToShow || '')}</span>
+                        <span class="text-[10px] theme-text-muted shrink-0 mt-0.5">${timeStr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+        // ADMIN POWER: Spawn Placeholder Bot for Testing
+        window.spawnPlaceholderBot = async function() {
+            if (!isAdminUnlocked || !db) return;
+            try {
+                const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`);
+                const occupied = new Set();
+                Object.values(playersMap).forEach(p => {
+                    if (p.alive) occupied.add(`${p.x},${p.y}`);
+                });
+                let rx = 0, ry = 0, attempts = 0;
+                do {
+                    rx = Math.floor(Math.random() * GLOBAL_GRID_SIZE);
+                    ry = Math.floor(Math.random() * GLOBAL_GRID_SIZE);
+                    attempts++;
+                } while (occupied.has(`${rx},${ry}`) && attempts < 200);
+                const botNum = Math.floor(100 + Math.random() * 900);
+                const botUid = `bot_${Date.now()}_${botNum}`;
+                const botName = `Bot Nation #${botNum}`;
+                const slotInfo = getCurrentGMT8ApWindow();
+                await setDoc(doc(playersCol, botUid), {
+                    uid: botUid,
+                    name: botName,
+                    flagUrl: '',
+                    isBot: true,
+                    x: rx,
+                    y: ry,
+                    hp: 3,
+                    maxHp: 3,
+                    ap: 2,
+                    range: 1,
+                    alive: true,
+                    juryVoteUid: null,
+                    lastClaimedSlot: slotInfo.slotId,
+                    joinedAt: serverTimestamp()
+                });
+                await recordBattleLog(
+                    'public',
+                    `${botName} deployed onto sector ${formatCoord(rx, ry)}.`,
+                    `🤖 [ADMIN BOT] ${botName} spawned at ${formatCoord(rx, ry)} with 3 HP, 2 AP,
+Range Level 1.`
+                );
+                showToast(`Spawned ${botName} at ${formatCoord(rx, ry)}!`, "success");
+            } catch (err) {
+                console.error("Spawn bot error:", err);
+                showToast("Failed to spawn placeholder bot.", "error");
+            }
+        };
+        // ADMIN POWER: Give AP to Any Nation
+        window.adminGiveAP = async function(uid, amount) {
+            if (!isAdminUnlocked || !db) return;
+            const target = playersMap[uid];
+            if (!target) return;
+            try {
+                const targetRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, uid);
+                const newAp = Number(target.ap || 0) + Number(amount);
+                await updateDoc(targetRef, { ap: newAp });
+                await recordBattleLog(
+                    'hidden',
+                    null,
+                    `⚡ [ADMIN GRANT] Command granted +${amount} AP to ${target.name} (now ${newAp} AP).`
+                );
+                showToast(`Granted +${amount} AP to ${target.name} (Total: ${newAp} AP).`,
+"success");
+            } catch (err) {
+                console.error("Admin give AP error:", err);
+                showToast("Failed to grant AP.", "error");
+            }
+        };
+        // Render Supreme Admin Panel (Spawn Bot, Give AP, Hidden Alliances, Uncensored Logs, Kick Players)
+        function renderAdminPanel() {
+            if (!isAdminUnlocked) return;
+            const nationsContainer = document.getElementById('adminNationsList');
+            const alliancesContainer = document.getElementById('adminAlliancesList');
+            const uncensoredLogContainer =
+document.getElementById('adminUncensoredLogList');
+            const allPlayers = Object.values(playersMap).sort((a, b) => (b.alive ? 1 : 0) - (a.alive ?
+1 : 0));
+            document.getElementById('adminTotalNations').textContent = `${allPlayers.length}
+Total`;
+            if (allPlayers.length === 0) {
+                nationsContainer.innerHTML = `<div class="text-xs theme-text-muted italic">No
+nations deployed.</div>`;
+            } else {
+                nationsContainer.innerHTML = allPlayers.map(p => {
+                    const safeUid = escapeHtml(p.uid);
+                    return `
+                        <div class="p-2.5 rounded-lg theme-panel border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="min-w-0 flex items-center gap-2">
+                                ${renderNationFlagHtml(p, 'w-6 h-6')}
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold theme-text-primary truncate">
+                                        ${escapeHtml(p.name)}
+                                        ${p.isBot ? `<span class="text-[9px] px-1 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-700 ml-1">BOT</span>` : ''}
+                                        <span class="text-[10px] ${p.alive ? 'theme-accent-text' : 'text-red-400'} ml-1">[${p.alive ? 'ALIVE' : 'DEAD'}]</span>
+                                    </div>
+                                    <div class="text-[11px] theme-text-muted mt-0.5">
+                                        Pos: ${formatCoord(p.x, p.y)} • <span class="text-amber-500 font-bold">AP: ${p.ap ?? 0}</span> • <span class="theme-accent-text">HP: ${p.hp}/${p.maxHp}</
+span> • <span class="text-sky-400">Rng: ${p.range}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                                <button type="button" onclick="adminGiveAP('${safeUid}', 1)" class="px-2 py-1 rounded bg-amber-900/70 hover:bg-amber-800 border border-amber-500/50 text-[10px] font-bold text-amber-200 cursor-pointer">
+                                    +1 AP
+                                </button>
+                                <button type="button" onclick="adminGiveAP('${safeUid}', 5)" class="px-2 py-1 rounded bg-amber-900/70 hover:bg-amber-800 border border-amber-500/50 text-[10px] font-bold text-amber-200 cursor-pointer">
+                                    +5 AP
+                                </button>
+                                <button type="button" onclick="executeKickNation('${safeUid}')" class="px-2 py-1 rounded bg-red-900 hover:bg-red-700 border border-red-500 text-[10px] font-bold text-white cursor-pointer">
+                                    Kick
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('adminTotalAlliances').textContent = `${alliancesList.length}
+Pacts`;
+            if (alliancesList.length === 0) {
+                alliancesContainer.innerHTML = `<div class="text-xs theme-text-muted italic">No
+alliances formed yet.</div>`;
+            } else {
+                alliancesContainer.innerHTML = alliancesList.map(a => {
+                    const memberNames = (a.members || []).map(uid => {
+                        const m = playersMap[uid];
+                        return m ? escapeHtml(m.name) : 'Unknown';
+                    }).join(', ');
+                    return `
+                        <div class="p-2.5 rounded-lg theme-panel border ${a.isPublic ? 'border-emerald-600/40' : 'border-amber-500/50'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold theme-text-primary">${escapeHtml(a.name)}
+</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded font-bold ${a.isPublic ?'theme-accent-box theme-accent-text' : 'bg-amber-950 text-amber-300'}">
+                                    ${a.isPublic ? 'PUBLIC' : 'HIDDEN SECRET'}
+                                </span>
+                            </div>
+                            <div class="text-[11px] theme-text-muted mt-1">Members: ${memberNames}
+</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            if (logsList.length === 0) {
+                uncensoredLogContainer.innerHTML = `<div class="text-xs theme-text-muted italic">No log entries recorded yet.</div>`;
+            } else {
+                uncensoredLogContainer.innerHTML = logsList.map(entry => {
+                    const timeStr = entry.createdAtMs
+                        ? new Date(entry.createdAtMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                        : '--:--';
+                    const isHidden = entry.category === 'hidden';
+                    return `
+                        <div class="p-2 rounded theme-panel border ${isHidden ? 'border-red-800/50' :''} flex items-start justify-between gap-2">
+                            <span class="${isHidden ? 'text-red-300' : 'theme-text-primary'}">${escapeHtml(entry.secretText || entry.publicText || '')}</span>
+                            <span class="text-[10px] theme-text-muted shrink-0">${timeStr}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+        window.promptKickNation = function(uid) {
+            pendingKickUid = uid;
+            renderAdminPanel();
+        };
+        window.cancelKickNation = function() {
+            pendingKickUid = null;
+            renderAdminPanel();
+        };
+        window.executeKickNation = async function(uid) {
+            if (!isAdminUnlocked || !db) {
+                showToast("Admin mode is not unlocked.", "error");
+                return;
+            }
+            const target = playersMap[uid];
+            if (!target) {
+                showToast("Nation not found on map.", "warning");
+                return;
+            }
+            try {
+                const targetRef = doc(db, 'artifacts', appId, 'public', 'data', `tnt_players_${GLOBAL_ARENA_ID}`, uid);
+                await deleteDoc(targetRef);
+                await recordBattleLog(
+                    'public',
+                    `🚫 ${target.name} was removed from the battlefield by Command.`,
+                    `🚫 [ADMIN KICK] ${target.name} was kicked from the battlefield.`
+                );
+                showToast(`Kicked ${target.name} from the battlefield.`, "success");
+            } catch (err) {
+                console.error("Kick nation error:", err);
+                showToast("Failed to kick nation.", "error");
+            }
+        };
+        // Render Nations Roster (Public Info Only)
+        function renderRoster() {
+            const list = document.getElementById('rosterList');
+            const badge = document.getElementById('aliveCountBadge');
+            const allPlayers = Object.values(playersMap);
+            allPlayers.sort((a, b) => {
+                if (a.alive === b.alive) return (a.name || '').localeCompare(b.name || '');
+                return a.alive ? -1 : 1;
+            });
+            const aliveCount = allPlayers.filter(p => p.alive).length;
+            badge.textContent = `${aliveCount} Alive`;
+            if (allPlayers.length === 0) {
+                list.innerHTML = `<div class="text-xs theme-text-muted italic py-2 text-center">No
+nations deployed yet.</div>`;
+                return;
+            }
+            list.innerHTML = allPlayers.map(p => {
+                const isMe = p.uid === currentUser?.uid;
+                const publicPacts = alliancesList.filter(a => a.isPublic &&
+a.members?.includes(p.uid));
+                return `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl theme-sub border ${isMe ? 'border-emerald-400/60' : ''} ${!p.alive ? 'opacity-55' : ''}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            ${renderNationFlagHtml(p, 'w-5 h-5')}
+                            <div class="truncate">
+                                <span class="text-xs font-bold ${isMe ? 'theme-accent-text' : 'theme-text-primary'} truncate">
+                                    ${escapeHtml(p.name)} ${isMe ? '(You)' : ''}
+                                </span>
+                                ${publicPacts.length > 0 ? `<span class="block text-[10px] text-sky-400 truncate">${escapeHtml(publicPacts.map(a => a.name).join(', '))}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 text-[11px]">
+                            ${p.alive
+                                ? `<span class="theme-text-muted">${formatCoord(p.x, p.y)}</span>
+                                   <span class="px-1.5 py-0.5 rounded theme-accent-box theme-accent-text font-bold">ALIVE</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-red-950 text-red-300 font-bold">JURY</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        // Modals & Helpers
+        window.openModal = function(id) {
+            if (id === 'createAllianceModal') {
+                populateAllianceMemberCheckboxes();
+            } else if (id === 'juryHostModal') {
+                populateJuryHostSummary();
+            } else if (id === 'battleLogModal') {
+                renderBattleLogs();
+            }
+            document.getElementById(id).classList.remove('hidden');
+            lucide.createIcons();
+        };
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+        function showGlobalBanner(type, title, subtitle) {
+            const banner = document.getElementById('globalBanner');
+            const iconBox = document.getElementById('globalBannerIcon');
+            document.getElementById('globalBannerTitle').textContent = title;
+            document.getElementById('globalBannerSubtitle').textContent = subtitle;
+            banner.className = 'rounded-2xl p-4 border flex items-center justify-between gap-4 bg-red-950/85 border-red-700 text-red-100';
+            iconBox.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-900 text-red-300';
+            iconBox.innerHTML = `<i data-lucide="skull" class="w-5 h-5"></i>`;
+            banner.classList.remove('hidden');
+            lucide.createIcons();
+        }
+        window.dismissBanner = function() {
+            document.getElementById('globalBanner').classList.add('hidden');
+        };
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950 border-emerald-600 text-emerald-200',
+                error: 'bg-red-950 border-red-600 text-red-200',
+                warning: 'bg-amber-950 border-amber-600 text-amber-200',
+                info: 'bg-slate-900 border-emerald-700 text-emerald-100'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs
+font-bold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#039;');}window.onload = initApp;</script>
+</body>
+</html>
