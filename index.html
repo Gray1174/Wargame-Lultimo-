@@ -1953,8 +1953,8 @@ me.ap < 1) ? 'disabled' : ''}
                 selectedCoord = { x: tx, y: ty };
                 await recordBattleLog(
                     'public',
-                    `🧭 ${moveResult.name} moved from ${fromCoord} to ${toCoord}.`,
-                    `🧭 ${moveResult.name} moved from ${fromCoord} to ${toCoord} [1 AP spent; ${moveResult.ap} AP left].`
+                    `${moveResult.name} moved from ${fromCoord} to ${toCoord}.`,
+                    `${moveResult.name} moved from ${fromCoord} to ${toCoord} [1 AP spent; ${moveResult.ap} AP left].`
                 );
                 showToast(`Moved to ${toCoord} (-1 AP).`, 'success');
             } catch (err) {
@@ -2018,14 +2018,14 @@ me.ap < 1) ? 'disabled' : ''}
                 if (result.eliminated) {
                     await recordBattleLog(
                         'elimination',
-                        `💀 PLAYER ELIMINATED: ${result.victim.name}. The killer remains unknown.`,
-                        `💀 [KILL] ${result.attacker.name} (${formatCoord(result.attacker.x, result.attacker.y)}) eliminated ${result.victim.name} (${formatCoord(result.victim.x, result.victim.y)}) [1 AP spent].`
+                        `PLAYER ELIMINATED: ${result.victim.name}. The killer remains unknown.`,
+                        `[KILL] ${result.attacker.name} (${formatCoord(result.attacker.x, result.attacker.y)}) eliminated ${result.victim.name} (${formatCoord(result.victim.x, result.victim.y)}) [1 AP spent].`
                     );
                     showToast(`Eliminated ${result.victim.name}!`, 'success');
                 } else {
                     await recordBattleLog(
                         'hidden', null,
-                        `💥 [HIT] ${result.attacker.name} shot ${result.victim.name} (${formatCoord(result.victim.x, result.victim.y)}) — ${result.victim.name} now at ${result.newHp}/${result.victim.maxHp} HP.`
+                        `[HIT] ${result.attacker.name} shot ${result.victim.name} (${formatCoord(result.victim.x, result.victim.y)}) — ${result.victim.name} now at ${result.newHp}/${result.victim.maxHp} HP.`
                     );
                     showToast(`Direct hit on ${result.victim.name} (-1 HP)!`, 'success');
                 }
@@ -2052,7 +2052,7 @@ me.ap < 1) ? 'disabled' : ''}
                 await recordBattleLog(
                     'hidden',
                     null,
-                    `🔋 [AP TRANSFER] ${me.name} transferred 1 AP to ${target.name} (${me.name}:
+                    `[AP TRANSFER] ${me.name} transferred 1 AP to ${target.name} (${me.name}:
 ${me.ap - 1} AP, ${target.name}: ${(target.ap || 0) + 1} AP).`
                 );
                 showToast(`Transferred 1 AP to ${target.name}!`, "success");
@@ -2173,7 +2173,7 @@ me.hp >= (me.maxHp || 3);
                     await recordBattleLog(
                         'hidden',
                         null,
-                        `⚡ [AUTOMATIC AP DROP] ${playerName} received +1 AP (${slotInfo.label} GMT+8).`
+                        `[AUTOMATIC AP DROP] ${playerName} received +1 AP (${slotInfo.label} GMT+8).`
                     );
                 }
             } catch (err) {
@@ -2249,8 +2249,8 @@ me.hp >= (me.maxHp || 3);
                 if (result) {
                     await recordBattleLog(
                         'public',
-                        `🏆 ${result.title}. The game has been automatically paused.`,
-                        `🏆 [VICTORY] ${result.title}. The game has been automatically paused.`
+                        `${result.title}. The game has been automatically paused.`,
+                        `[VICTORY] ${result.title}. The game has been automatically paused.`
                     );
                 }
             } catch (err) {
@@ -2354,7 +2354,7 @@ AP)`;
                     await recordBattleLog(
                         'hidden',
                         null,
-                        `🔭 [UPGRADE] ${me.name} upgraded range to Level ${newRange} [${cost} AP
+                        `[UPGRADE] ${me.name} upgraded range to Level ${newRange} [${cost} AP
 spent].`
                     );
                     showToast(`Range upgraded to Level ${newRange}${newRange >= 5 ? ' (MAX)' :
@@ -2369,7 +2369,7 @@ spent].`
                     await recordBattleLog(
                         'hidden',
                         null,
-                        `🛠️ [REPAIR] ${me.name} restored health to ${newHp}/${me.maxHp} [2 AP
+                        `[REPAIR] ${me.name} restored health to ${newHp}/${me.maxHp} [2 AP
 spent].`
                     );
                     showToast(`Hull repaired to ${newHp}/${me.maxHp} HP!`, "success");
@@ -2528,7 +2528,7 @@ available to ally with yet.</p>`;
                 await recordBattleLog(
                     'hidden',
                     null,
-                    `📨 ${me.name} sent invitations for alliance "${name}".`
+                    `${me.name} sent invitations for alliance "${name}".`
                 );
                 closeModal('createAllianceModal');
                 showToast(`Alliance invitations sent to ${invitedUids.length} player(s). It will activate only when everyone accepts.`, "success");
@@ -2579,9 +2579,9 @@ available to ally with yet.</p>`;
                 if (result.activated) {
                     const memberNames = result.members.map(uid => playersMap[uid]?.name || uid).join(', ');
                     if (result.isPublic) {
-                        await recordBattleLog('public', `🤝 Public Alliance "${result.name}" formed: ${memberNames}.`, `🤝 Public Alliance "${result.name}" formed: ${memberNames}.`);
+                        await recordBattleLog('public', `Public Alliance "${result.name}" formed: ${memberNames}.`, `🤝 Public Alliance "${result.name}" formed: ${memberNames}.`);
                     } else {
-                        await recordBattleLog('hidden', null, `🕵️ [SECRET ALLIANCE] "${result.name}" formed: ${memberNames}.`);
+                        await recordBattleLog('hidden', null, `[SECRET ALLIANCE] "${result.name}" formed: ${memberNames}.`);
                     }
                     showToast(`Everyone accepted. Alliance "${result.name}" is now active.`, 'success');
                 } else {
@@ -2604,8 +2604,8 @@ available to ally with yet.</p>`;
 playersMap[uid]?.name || uid).join(', ');
                     await recordBattleLog(
                         'public',
-                        `📢 Secret Alliance "${allianceObj.name}" was publicly revealed (${memberNames})!`,
-                        `📢 Secret Alliance "${allianceObj.name}" was publicly revealed (${memberNames})!`
+                        `Secret Alliance "${allianceObj.name}" was publicly revealed (${memberNames})!`,
+                        `Secret Alliance "${allianceObj.name}" was publicly revealed (${memberNames})!`
                     );
                 }
                 showToast("Alliance publicly announced on the map!", "success");
